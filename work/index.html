@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The archive · Create with Kam</title>
+<meta name="description" content="Kamryn Gaskin's full work archive: Imaginary Forces main titles and campaigns, pitch decks, and writing.">
+<link rel="canonical" href="https://createwithkam.com/work/">
+<meta property="og:title" content="The archive · Create with Kam"><meta property="og:image" content="https://createwithkam.com/img/og.jpg">
+<meta name="theme-color" content="#110F0D"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#110F0D}
+a{color:inherit}a:hover{color:inherit}
+.kam *,.kam *::before,.kam *::after{box-sizing:border-box}
+.mono{font-family:'Space Mono',ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+
+/* film grain + flicker */
+@keyframes grain{0%{background-position:0 0,0 0}25%{background-position:-1px 2px,2px -1px}50%{background-position:2px -2px,-1px 1px}75%{background-position:-2px -1px,1px 2px}100%{background-position:0 0,0 0}}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.5;mix-blend-mode:overlay;background-image:radial-gradient(rgba(255,255,255,.25) .6px,transparent .9px),radial-gradient(rgba(0,0,0,.4) .6px,transparent .9px);background-size:3px 3px,4px 4px;animation:grain .35s steps(2) infinite}
+@keyframes flick{0%,46%,50%,100%{opacity:1}47%{opacity:.82}48%{opacity:.95}49%{opacity:.88}}
+.flick{animation:flick 6s linear infinite}
+
+/* hero text reveal */
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+.line{display:block;overflow:hidden;padding-bottom:.08em}
+.line>span{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.7,0,1) both}
+.d1>span{animation-delay:.15s}.d2>span{animation-delay:.3s}.d3>span{animation-delay:.45s}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.fu{animation:fadeup 1s cubic-bezier(.2,.7,0,1) .7s both}
+
+/* rotating word */
+@keyframes roll{0%,18%{transform:translateY(0)}25%,43%{transform:translateY(-1.1em)}50%,68%{transform:translateY(-2.2em)}75%,93%{transform:translateY(-3.3em)}100%{transform:translateY(-4.4em)}}
+.roller{display:inline-block;height:1.1em;overflow:hidden;vertical-align:bottom}
+.roller>span{display:flex;flex-direction:column;animation:roll 11s cubic-bezier(.7,0,.2,1) infinite}
+.roller>span>span{display:block;height:1.1em;line-height:1.1em}
+
+/* light leak */
+@keyframes leak{0%,100%{transform:translate(-8%,0) scale(1)}50%{transform:translate(18%,-10%) scale(1.3)}}
+.leak{position:absolute;top:-10%;right:-10%;width:760px;height:760px;max-width:80vw;max-height:80vw;border-radius:50%;background:radial-gradient(circle,var(--acc) 0%,transparent 62%);opacity:.22;filter:blur(30px);animation:leak 16s ease-in-out infinite;pointer-events:none}
+
+/* cursor glow + spotlight collage */
+.glow{position:absolute;left:0;top:0;width:760px;height:760px;margin:-380px 0 0 -380px;transform:translate(var(--mx),var(--my));transition:transform .9s cubic-bezier(.2,.7,0,1);pointer-events:none;mix-blend-mode:screen}
+.glow-in{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,var(--acc) 0%,transparent 62%);opacity:.32;filter:blur(30px);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.collage .tile{position:absolute;display:block;object-fit:cover;border:1px solid #2E2A25;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.collage .slot{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:12px;color:#B04A2C;background:#1C1916;border:1.5px dashed #B04A2C;box-shadow:none}
+.spot{-webkit-mask-image:radial-gradient(circle 300px at var(--mx) var(--my),#000 0%,rgba(0,0,0,.55) 45%,transparent 80%);mask-image:radial-gradient(circle 300px at var(--mx) var(--my),#000 0%,rgba(0,0,0,.55) 45%,transparent 80%)}
+@media (max-width: 760px){.collage .tile{opacity:.6}.spot{display:none}}
+
+/* case covers: black & white until hover */
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.85);transition:filter .6s,transform .9s cubic-bezier(.2,.7,0,1)}
+.frame:hover .cover,.frame:focus-visible .cover{filter:none;transform:scale(1.06)}
+
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:80px}
+/* signature */
+.sigline{padding:.22em 0 .18em;margin:-.22em 0 -.1em}
+.sig{height:1.22em;width:auto;vertical-align:-.32em;margin-left:.08em;animation:sigdraw 1.6s cubic-bezier(.6,0,.2,1) .75s both}
+@keyframes sigdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* menu transition: film shutter */
+.shutter{position:fixed;inset:0;z-index:80;pointer-events:none;background:var(--acc);display:flex;align-items:center;justify-content:center;animation:shut .95s cubic-bezier(.7,0,.2,1) both}
+.shutter span{color:#110F0D;font-size:14px}
+@keyframes shut{0%{clip-path:inset(0 0 100% 0)}42%,58%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(100% 0 0 0)}}
+/* clapperboard */
+.clapper{position:relative;height:66px;border-bottom:2px solid #110F0D}
+.clapbase{position:absolute;left:0;right:0;bottom:0;height:30px;background:repeating-linear-gradient(-45deg,#110F0D 0 22px,#EEE6D6 22px 44px);border-top:2px solid #110F0D}
+.clapstick{position:absolute;left:0;right:0;bottom:32px;height:30px;background:repeating-linear-gradient(45deg,#110F0D 0 22px,#EEE6D6 22px 44px);border:2px solid #110F0D;transform-origin:14px 100%;transform:rotate(-8deg)}
+.clapstick.clap{animation:clap .75s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes clap{0%{transform:rotate(-8deg)}38%{transform:rotate(-22deg)}62%{transform:rotate(0)}70%{transform:rotate(-2.5deg)}80%,100%{transform:rotate(0)}}
+.hinge{position:absolute;left:6px;bottom:24px;width:16px;height:16px;border-radius:50%;background:#EEE6D6;border:3px solid #110F0D}
+.takein{animation:fadeup .6s cubic-bezier(.2,.7,0,1) .55s both}
+@media (prefers-reduced-motion: reduce){.clapstick.clap{transform:rotate(0)}}
+@keyframes blink{50%{opacity:0}}
+.blink{animation:blink 1.1s steps(1) infinite}
+
+/* marquee */
+@keyframes marq{to{transform:translateX(-50%)}}
+.marq{display:flex;width:max-content;animation:marq 32s linear infinite}
+.marq:hover{animation-play-state:paused}
+
+/* reels (doors) */
+.reel{position:relative;overflow:hidden;text-decoration:none;transition:transform .5s cubic-bezier(.2,.7,0,1)}
+.reel::before{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.7,0,.2,1);z-index:0}
+.reel:hover{transform:translateY(-8px)}
+.reel:hover::before,.reel:focus-visible::before{transform:scaleY(1)}
+.reel-in{position:relative;z-index:1;transition:color .35s}
+.reel:hover .reel-in,.reel:focus-visible .reel-in{color:#F3EADB}
+.reel .arrow{transition:transform .45s cubic-bezier(.2,.7,0,1)}
+.reel:hover .arrow{transform:translateX(8px) rotate(-45deg)}
+
+/* frames (case studies, photos) */
+.frame{text-decoration:none}
+.frame .ph{transition:transform .9s cubic-bezier(.2,.7,0,1),filter .6s}
+.frame:hover .ph{transform:scale(1.06)}
+.frame .play{opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.frame:hover .play,.frame:focus-visible .play{opacity:1;transform:none}
+.frame .ttl{background-image:linear-gradient(var(--acc),var(--acc));background-size:0% 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .5s cubic-bezier(.2,.7,0,1)}
+.frame:hover .ttl{background-size:100% 2px}
+
+/* buttons */
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:transform .3s cubic-bezier(.2,.7,0,1),box-shadow .3s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 #EEE6D6}
+.btn-ink:hover{box-shadow:3px 3px 0 #110F0D}
+.navlink{text-decoration:none;position:relative}
+.navlink::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.7,0,.2,1)}
+.navlink:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* sprockets */
+.sprockets{height:16px;background:repeating-linear-gradient(90deg,transparent 0 10px,#EEE6D6 10px 24px,transparent 24px 34px);opacity:.9}
+.sprockets-ink{height:16px;background:repeating-linear-gradient(90deg,transparent 0 10px,#110F0D 10px 24px,transparent 24px 34px)}
+
+/* counter */
+@property --n{syntax:'<integer>';inherits:false;initial-value:101}
+@keyframes count{from{--n:0}to{--n:101}}
+.count{counter-reset:n var(--n);animation:count 2.4s cubic-bezier(.2,.7,0,1) .3s both}
+.count::before{content:counter(n)}
+
+input:focus,select:focus,textarea:focus{outline:3px solid var(--acc);outline-offset:2px}
+
+/* scroll-driven reveals (Chrome/Edge/Safari 18+); static elsewhere */
+@keyframes rv{from{opacity:0;transform:translateY(56px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes slide{from{transform:translateX(6%)}to{transform:translateX(-22%)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    .wipe{animation:wipe linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+    .strip{animation:slide linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    .count{animation:count linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+  }
+}
+@media (prefers-reduced-motion: reduce){.kam *{animation:none !important;transition:none !important}}
+
+:root{--acc:#B04A2C;--hi:#D9A441}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.err{color:#8E3B27;font-weight:700;margin:0}
+button[disabled]{opacity:.6;cursor:wait}
+@media (max-width:760px){
+ nav{padding:12px 20px!important}
+ .navlinks a.navlink{display:none}
+ .hero-in{padding:64px 20px 72px!important}
+ .wrap{padding-left:20px!important;padding-right:20px!important}
+ .g420{grid-template-columns:1fr!important}
+ .nikebody{border-left:none!important;border-top:1px solid #2E2A25}
+ .hint{display:none}
+ .nikebody .mono .serif{font-size:26px!important}
+}
+
+.crow{display:grid;grid-template-columns:56px 1fr auto 28px;gap:8px 24px;align-items:baseline;padding:20px 0;border-top:1px solid #2E2A25;text-decoration:none;color:#EEE6D6;transition:padding .4s cubic-bezier(.2,.7,0,1),color .3s}
+.crow .n{font-size:12px;color:#8A8275}.crow .t{font-size:clamp(26px,3vw,40px);line-height:1.05}.crow .c{font-size:12px;color:var(--hi);text-align:right}.crow .arrow{transition:transform .4s cubic-bezier(.2,.7,0,1)}
+.crow:hover{padding-left:14px;color:#F3EADB}.crow:hover .arrow{transform:translate(4px,-4px)}
+.erow{display:grid;grid-template-columns:150px 1fr;gap:6px 28px;padding:24px 0;border-top:1px solid #110F0D;text-decoration:none;color:#110F0D}
+.erow>span:nth-child(3),.erow>span:nth-child(4){grid-column:2}.erow:hover .serif{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:6px}
+@media (max-width:760px){.crow{grid-template-columns:36px 1fr 20px}.crow .c{grid-column:2;text-align:left}.erow{grid-template-columns:1fr}.erow>span{grid-column:1!important}}
+</style></head>
+<body><div class="kam" style="font-family:'Space Grotesk',system-ui,sans-serif;color:#EEE6D6;background:#110F0D;min-height:100vh;overflow-x:hidden">
+<div class="grain" aria-hidden="true"></div>
+<header style="position: sticky; top: 0; z-index: 40; background: rgba(17,15,13,.82); backdrop-filter: blur(10px); border-bottom: 1px solid #2E2A25">
+<nav aria-label="Main" style="max-width: 1320px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 22px">
+<a href="/" aria-label="Kam, back to top" style="display: block; text-decoration: none"><img src="/img/kam-signature.png" alt="Kam" style="display: block; height: 46px; width: auto"></a>
+<span class="mono" style="font-size: 12px; color: #B8AE9C; display: flex; align-items: center; gap: 8px"><span class="blink" style="width: 9px; height: 9px; border-radius: 50%; background: var(--hi); display: inline-block"></span>REC · LA · 35MM</span>
+</div>
+<div class="navlinks" style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-size: 15px; font-weight: 500">
+<a href="/#work" class="navlink">Work</a>
+<a href="/#lens" class="navlink">Lens</a>
+<a href="/#words" class="navlink">Words</a>
+<a href="/#screen" class="navlink">Screen</a>
+<a href="/#about" class="navlink">About</a>
+<a href="/#hire" class="btn" style="background: var(--acc); color: #F3EADB; padding: 12px 20px; border-radius: 999px; font-weight: 700">Work with me</a>
+</div>
+</nav>
+</header>
+<section style="position:relative;overflow:hidden;border-bottom:1px solid #2E2A25"><div class="leak" aria-hidden="true"></div>
+<div class="wrap" style="position:relative;max-width:1320px;margin:0 auto;padding:96px 32px 72px">
+<p class="mono fu" style="margin:0 0 24px;font-size:13px;color:#B8AE9C">SC. 02 — The vault</p>
+<h1 class="serif" style="margin:0;font-size:clamp(60px,9vw,144px);line-height:.92"><span class="line d1"><span>The full</span></span><span class="line d2"><span style="font-style:italic;color:var(--hi)">archive.</span></span></h1>
+<p class="fu" style="margin:32px 0 0;max-width:620px;font-size:20px;line-height:1.55;color:#D9D0BF">Main titles, campaigns, decks and essays: everything I've written, built or rolled out, in one place.</p>
+</div></section>
+<section id="if"><div class="wrap" style="max-width:1320px;margin:0 auto;padding:88px 32px">
+<div class="rv" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;margin-bottom:32px"><h2 class="serif" style="margin:0;font-size:clamp(44px,6vw,80px);line-height:.95">Imaginary Forces <span class="mono" style="font-size:14px;color:var(--hi);vertical-align:middle">2021–2025</span></h2>
+<p style="margin:0;max-width:440px;font-size:17px;line-height:1.5;color:#D9D0BF">As Digital Brand Coordinator I wrote launch copy and ran the digital rollout for the studio's work. Each title opens the project on IF's site.</p></div>
+<ol style="margin:0;padding:0;list-style:none;border-bottom:1px solid #2E2A25"><li class="rv"><a href="https://imaginaryforces.com/project/olympic-games-paris-2024" class="crow" target="_blank" rel="noopener"><span class="mono n">01</span><span class="serif t">“Primetime in Paris” Main Title</span><span class="mono c">Paris 2024 · NBC</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://imaginaryforces.com/project/palm-royale" class="crow" target="_blank" rel="noopener"><span class="mono n">02</span><span class="serif t">Palm Royale Main Title</span><span class="mono c">Apple TV+ · Emmy-nominated</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://imaginaryforces.com/project/barbie-strategic-ideation" class="crow" target="_blank" rel="noopener"><span class="mono n">03</span><span class="serif t">Barbie: Marketing Case Study</span><span class="mono c">Warner Bros.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://imaginaryforces.com/project/the-other-black-girl" class="crow" target="_blank" rel="noopener"><span class="mono n">04</span><span class="serif t">The Other Black Girl</span><span class="mono c">Hulu</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://imaginaryforces.com/project/spider-man-no-way-home" class="crow" target="_blank" rel="noopener"><span class="mono n">05</span><span class="serif t">Spider-Man: No Way Home</span><span class="mono c">Marvel Studios</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://imaginaryforces.com/project/hello-tomorrow" class="crow" target="_blank" rel="noopener"><span class="mono n">06</span><span class="serif t">Hello Tomorrow!</span><span class="mono c">Apple TV+</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://imaginaryforces.com/project/masterclass-now-you" class="crow" target="_blank" rel="noopener"><span class="mono n">07</span><span class="serif t">Now You (commercial)</span><span class="mono c">MasterClass</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://imaginaryforces.com/project/reasonable-doubt" class="crow" target="_blank" rel="noopener"><span class="mono n">08</span><span class="serif t">Reasonable Doubt</span><span class="mono c">Hulu</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://imaginaryforces.com/project/the-new-look" class="crow" target="_blank" rel="noopener"><span class="mono n">09</span><span class="serif t">The New Look</span><span class="mono c">Apple TV+</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://imaginaryforces.com/project/esri-about-us" class="crow" target="_blank" rel="noopener"><span class="mono n">10</span><span class="serif t">About Us</span><span class="mono c">Esri</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://imaginaryforces.com/project/google-small-business-week" class="crow" target="_blank" rel="noopener"><span class="mono n">11</span><span class="serif t">International Small Business Week</span><span class="mono c">Google</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://imaginaryforces.com/project/percy-jackson-and-the-olympians" class="crow" target="_blank" rel="noopener"><span class="mono n">12</span><span class="serif t">Percy Jackson and the Olympians</span><span class="mono c">Disney+</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://imaginaryforces.com/project/the-greatest-roast-of-all-time-tom-brady" class="crow" target="_blank" rel="noopener"><span class="mono n">13</span><span class="serif t">The Greatest Roast of All Time</span><span class="mono c">Netflix</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://imaginaryforces.com/project/beyond-the-trees" class="crow" target="_blank" rel="noopener"><span class="mono n">14</span><span class="serif t">Beyond the Trees</span><span class="mono c">Documentary</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://imaginaryforces.com/project/hacking-google" class="crow" target="_blank" rel="noopener"><span class="mono n">15</span><span class="serif t">Hacking Google: Teaser & Graphic System</span><span class="mono c">Google Creative Lab</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://www.lbbonline.com/news/meet-your-makers-moving-mountains-to-curate-monumental-moments-with-tiffani-manabat" class="crow" target="_blank" rel="noopener"><span class="mono n">16</span><span class="serif t">Meet Your Makers: Tiffani Manabat</span><span class="mono c">LBB Online</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="rv"><a href="https://imaginaryforces.com/about-us" class="crow" target="_blank" rel="noopener"><span class="mono n">17</span><span class="serif t">About the studio</span><span class="mono c">Imaginary Forces</span><span class="arrow" aria-hidden="true">↗</span></a></li></ol>
+<p class="mono rv" style="margin:72px 0 16px;font-size:12px;color:var(--hi)">● Built by me</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:28px 20px"><a href="https://e6274964-47b0-4cb0-80b0-4cf1990cf0a8.filesusr.com/ugd/b48198_67572cc8dd964ff58ff9f67ae603b1cb.pdf" class="frame rv" target="_blank" rel="noopener" style="color:#EEE6D6;display:flex;flex-direction:column;gap:14px">
+<span style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#1C1916;border:1px solid #2E2A25"><img src="/img/if-museum.jpg" alt="" class="cover" loading="lazy"><span class="play mono" style="position:absolute;bottom:12px;right:12px;font-size:12px;background:var(--acc);color:#F3EADB;padding:6px 10px">Open deck (PDF) →</span></span>
+<span class="mono" style="font-size:12px;color:var(--hi)">IF × National Urban League × Local Projects</span><span class="serif" style="font-size:36px;line-height:1.05"><span class="ttl">Urban Civil Rights Museum in Harlem</span></span><span style="font-size:16px;line-height:1.5;color:#B8AE9C">Visual development pitch deck I built for a new museum honoring the civil rights movement.</span></a>
+<a href="https://e6274964-47b0-4cb0-80b0-4cf1990cf0a8.filesusr.com/ugd/b48198_447008db9e4742498112fe29fd75733f.pdf" class="frame rv" target="_blank" rel="noopener" style="color:#EEE6D6;display:flex;flex-direction:column;gap:14px">
+<span style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#1C1916;border:1px solid #2E2A25"><img src="/img/if-bhm.jpg" alt="" class="cover" loading="lazy"><span class="play mono" style="position:absolute;bottom:12px;right:12px;font-size:12px;background:var(--acc);color:#F3EADB;padding:6px 10px">Open deck (PDF) →</span></span>
+<span class="mono" style="font-size:12px;color:var(--hi)">Imaginary Forces</span><span class="serif" style="font-size:36px;line-height:1.05"><span class="ttl">Black History Month 2023 Social Campaign</span></span><span style="font-size:16px;line-height:1.5;color:#B8AE9C">The studio’s editorial social campaign, which I built.</span></a></div>
+</div></section>
+<section id="words" style="background:#EEE6D6;color:#110F0D"><div class="wrap" style="max-width:1320px;margin:0 auto;padding:96px 32px;display:flex;flex-wrap:wrap;gap:48px">
+<div class="rv" style="flex:1 1 300px"><span class="mono" style="font-size:12px;color:#5E574C">Index card · Words</span><h2 class="serif" style="margin:12px 0 0;font-size:clamp(56px,7vw,96px);line-height:.92">Words</h2>
+<p style="margin:20px 0 0;font-size:17px;line-height:1.5;max-width:340px">Essays, analysis and a short film, from Alabama to Annenberg.</p></div>
+<ol style="flex:999 1 600px;min-width:0;margin:0;padding:0;list-style:none;border-bottom:1px solid #110F0D"><li><a href="https://e6274964-47b0-4cb0-80b0-4cf1990cf0a8.filesusr.com/ugd/b48198_9091c2fcf37041ba8e918280c3729510.docx" target="_blank" rel="noopener" class="erow"><span class="mono" style="font-size:12px;color:#5E574C">Short film transcript</span><span class="serif" style="font-size:32px;line-height:1.05">Reworked</span><span style="font-size:16px;line-height:1.5">Produced, written and edited by me at USC Annenberg.</span><span class="mono" style="font-size:12px">Read →</span></a></li>
+<li><a href="https://e6274964-47b0-4cb0-80b0-4cf1990cf0a8.filesusr.com/ugd/b48198_4c023867cc9d448b9a1b6f20bc68621a.pdf" target="_blank" rel="noopener" class="erow"><span class="mono" style="font-size:12px;color:#5E574C">2020</span><span class="serif" style="font-size:32px;line-height:1.05">Flipping the Script</span><span style="font-size:16px;line-height:1.5">A rhetorical analysis of University of Alabama campus tours.</span><span class="mono" style="font-size:12px">Read →</span></a></li>
+<li><a href="https://e6274964-47b0-4cb0-80b0-4cf1990cf0a8.filesusr.com/ugd/b48198_585d97fc328046b482a4ac50ed01616f.pdf" target="_blank" rel="noopener" class="erow"><span class="mono" style="font-size:12px;color:#5E574C">2020 · Published</span><span class="serif" style="font-size:32px;line-height:1.05">Remembering Ray Porter</span><span style="font-size:16px;line-height:1.5">A lynching report &amp; analysis.</span><span class="mono" style="font-size:12px">Read →</span></a></li>
+<li><a href="https://e6274964-47b0-4cb0-80b0-4cf1990cf0a8.filesusr.com/ugd/b48198_8315b02038264f0ab3a91c5f4acd4571.pdf" target="_blank" rel="noopener" class="erow"><span class="mono" style="font-size:12px;color:#5E574C">Essay</span><span class="serif" style="font-size:32px;line-height:1.05">Power Over the Masses</span><span style="font-size:16px;line-height:1.5">A critique of Lippmann’s <em>Public Opinion</em>.</span><span class="mono" style="font-size:12px">Read →</span></a></li>
+<li><a href="https://e6274964-47b0-4cb0-80b0-4cf1990cf0a8.filesusr.com/ugd/b48198_56e12971d57f48ca943d9279773dfcb2.pdf" target="_blank" rel="noopener" class="erow"><span class="mono" style="font-size:12px;color:#5E574C">2019</span><span class="serif" style="font-size:32px;line-height:1.05">The Will to Overcome</span><span style="font-size:16px;line-height:1.5">A critical analysis of Maya Angelou’s “Still I Rise.”</span><span class="mono" style="font-size:12px">Read →</span></a></li></ol>
+</div></section>
+<section><div class="wrap" style="max-width:1320px;margin:0 auto;padding:88px 32px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center">
+<h2 class="serif rv" style="margin:0;font-size:clamp(40px,5vw,64px);line-height:1">Nike, frame by frame.</h2>
+<a href="https://www.instagram.com/olesoulkam/" class="btn" style="color:#EEE6D6;border:1.5px solid #EEE6D6;padding:15px 26px;border-radius:999px;font-weight:700">Watch the Nike reels on Instagram →</a>
+</div></section>
+<footer style="border-top: 1px solid #2E2A25">
+<div class="wrap" style="max-width: 1320px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: flex-end">
+<a href="/" class="navlink mono" style="font-size:13px">← Back to the homepage</a>
+<div style="display: flex; gap: 24px; font-weight: 500; font-size: 16px">
+<a href="https://www.instagram.com/olesoulkam" class="navlink go">Instagram</a>
+<a href="https://www.tiktok.com/@olesoulkam" class="navlink go">TikTok</a>
+<a href="https://www.linkedin.com/in/kamryn-gaskin-471b5b187/" class="navlink go">LinkedIn</a>
+<a href="mailto:createwithkam@gmail.com" class="navlink go">Email</a>
+</div>
+</div>
+<div class="rv" style="max-width: 1320px; margin: 0 auto; padding: 0 32px 24px">
+<p class="serif" style="margin: 0; font-size: clamp(96px, 18vw, 280px); line-height: .8; font-style: italic; letter-spacing: -.02em">That's a wrap<span style="color: var(--hi)">.</span></p>
+</div>
+<div class="mono" style="max-width: 1320px; margin: 0 auto; padding: 16px 32px 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 11px; color: #8A8275; border-top: 1px solid #2E2A25"><span>© Create with Kam</span><span>Shot on location · Los Angeles</span><span>Fin.</span></div>
+</footer>
+</div></body></html>
