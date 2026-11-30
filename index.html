@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create with Kam · Kamryn Gaskin, creative strategist, storyteller &amp; photographer</title>
+<meta name="description" content="Kamryn Gaskin is a Los Angeles creative strategist, storyteller, photographer and actor. Brand &amp; social strategy, logos, event photography and film for brands that want culture, not just content.">
+<link rel="canonical" href="https://createwithkam.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://createwithkam.com/">
+<meta property="og:title" content="Create with Kam">
+<meta property="og:description" content="A creative chameleon in a digital world. Strategy, storytelling, photography &amp; film.">
+<meta property="og:image" content="https://createwithkam.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#110F0D">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#110F0D}
+a{color:inherit}a:hover{color:inherit}
+.kam *,.kam *::before,.kam *::after{box-sizing:border-box}
+.mono{font-family:'Space Mono',ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+
+/* film grain + flicker */
+@keyframes grain{0%{background-position:0 0,0 0}25%{background-position:-1px 2px,2px -1px}50%{background-position:2px -2px,-1px 1px}75%{background-position:-2px -1px,1px 2px}100%{background-position:0 0,0 0}}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.5;mix-blend-mode:overlay;background-image:radial-gradient(rgba(255,255,255,.25) .6px,transparent .9px),radial-gradient(rgba(0,0,0,.4) .6px,transparent .9px);background-size:3px 3px,4px 4px;animation:grain .35s steps(2) infinite}
+@keyframes flick{0%,46%,50%,100%{opacity:1}47%{opacity:.82}48%{opacity:.95}49%{opacity:.88}}
+.flick{animation:flick 6s linear infinite}
+
+/* hero text reveal */
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+.line{display:block;overflow:hidden;padding-bottom:.08em}
+.line>span{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.7,0,1) both}
+.d1>span{animation-delay:.15s}.d2>span{animation-delay:.3s}.d3>span{animation-delay:.45s}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.fu{animation:fadeup 1s cubic-bezier(.2,.7,0,1) .7s both}
+
+/* rotating word */
+@keyframes roll{0%,18%{transform:translateY(0)}25%,43%{transform:translateY(-1.1em)}50%,68%{transform:translateY(-2.2em)}75%,93%{transform:translateY(-3.3em)}100%{transform:translateY(-4.4em)}}
+.roller{display:inline-block;height:1.1em;overflow:hidden;vertical-align:bottom}
+.roller>span{display:flex;flex-direction:column;animation:roll 11s cubic-bezier(.7,0,.2,1) infinite}
+.roller>span>span{display:block;height:1.1em;line-height:1.1em}
+
+/* light leak */
+@keyframes leak{0%,100%{transform:translate(-8%,0) scale(1)}50%{transform:translate(18%,-10%) scale(1.3)}}
+.leak{position:absolute;top:-10%;right:-10%;width:760px;height:760px;max-width:80vw;max-height:80vw;border-radius:50%;background:radial-gradient(circle,var(--acc) 0%,transparent 62%);opacity:.22;filter:blur(30px);animation:leak 16s ease-in-out infinite;pointer-events:none}
+
+/* cursor glow + spotlight collage */
+.glow{position:absolute;left:0;top:0;width:760px;height:760px;margin:-380px 0 0 -380px;transform:translate(var(--mx),var(--my));transition:transform .9s cubic-bezier(.2,.7,0,1);pointer-events:none;mix-blend-mode:screen}
+.glow-in{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,var(--acc) 0%,transparent 62%);opacity:.32;filter:blur(30px);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.collage .tile{position:absolute;display:block;object-fit:cover;border:1px solid #2E2A25;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.collage .slot{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:12px;color:#B04A2C;background:#1C1916;border:1.5px dashed #B04A2C;box-shadow:none}
+.spot{-webkit-mask-image:radial-gradient(circle 300px at var(--mx) var(--my),#000 0%,rgba(0,0,0,.55) 45%,transparent 80%);mask-image:radial-gradient(circle 300px at var(--mx) var(--my),#000 0%,rgba(0,0,0,.55) 45%,transparent 80%)}
+@media (max-width: 760px){.collage .tile{opacity:.6}.spot{display:none}}
+
+/* case covers: black & white until hover */
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.85);transition:filter .6s,transform .9s cubic-bezier(.2,.7,0,1)}
+.frame:hover .cover,.frame:focus-visible .cover{filter:none;transform:scale(1.06)}
+
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:80px}
+/* signature */
+.sigline{padding:.22em 0 .18em;margin:-.22em 0 -.1em}
+.sig{height:1.22em;width:auto;vertical-align:-.32em;margin-left:.08em;animation:sigdraw 1.6s cubic-bezier(.6,0,.2,1) .75s both}
+@keyframes sigdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* menu transition: film shutter */
+.shutter{position:fixed;inset:0;z-index:80;pointer-events:none;background:var(--acc);display:flex;align-items:center;justify-content:center;animation:shut .95s cubic-bezier(.7,0,.2,1) both}
+.shutter span{color:#110F0D;font-size:14px}
+@keyframes shut{0%{clip-path:inset(0 0 100% 0)}42%,58%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(100% 0 0 0)}}
+/* clapperboard */
+.clapper{position:relative;height:66px;border-bottom:2px solid #110F0D}
+.clapbase{position:absolute;left:0;right:0;bottom:0;height:30px;background:repeating-linear-gradient(-45deg,#110F0D 0 22px,#EEE6D6 22px 44px);border-top:2px solid #110F0D}
+.clapstick{position:absolute;left:0;right:0;bottom:32px;height:30px;background:repeating-linear-gradient(45deg,#110F0D 0 22px,#EEE6D6 22px 44px);border:2px solid #110F0D;transform-origin:14px 100%;transform:rotate(-8deg)}
+.clapstick.clap{animation:clap .75s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes clap{0%{transform:rotate(-8deg)}38%{transform:rotate(-22deg)}62%{transform:rotate(0)}70%{transform:rotate(-2.5deg)}80%,100%{transform:rotate(0)}}
+.hinge{position:absolute;left:6px;bottom:24px;width:16px;height:16px;border-radius:50%;background:#EEE6D6;border:3px solid #110F0D}
+.takein{animation:fadeup .6s cubic-bezier(.2,.7,0,1) .55s both}
+@media (prefers-reduced-motion: reduce){.clapstick.clap{transform:rotate(0)}}
+@keyframes blink{50%{opacity:0}}
+.blink{animation:blink 1.1s steps(1) infinite}
+
+/* marquee */
+@keyframes marq{to{transform:translateX(-50%)}}
+.marq{display:flex;width:max-content;animation:marq 32s linear infinite}
+.marq:hover{animation-play-state:paused}
+
+/* reels (doors) */
+.reel{position:relative;overflow:hidden;text-decoration:none;transition:transform .5s cubic-bezier(.2,.7,0,1)}
+.reel::before{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.7,0,.2,1);z-index:0}
+.reel:hover{transform:translateY(-8px)}
+.reel:hover::before,.reel:focus-visible::before{transform:scaleY(1)}
+.reel-in{position:relative;z-index:1;transition:color .35s}
+.reel:hover .reel-in,.reel:focus-visible .reel-in{color:#F3EADB}
+.reel .arrow{transition:transform .45s cubic-bezier(.2,.7,0,1)}
+.reel:hover .arrow{transform:translateX(8px) rotate(-45deg)}
+
+/* frames (case studies, photos) */
+.frame{text-decoration:none}
+.frame .ph{transition:transform .9s cubic-bezier(.2,.7,0,1),filter .6s}
+.frame:hover .ph{transform:scale(1.06)}
+.frame .play{opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.frame:hover .play,.frame:focus-visible .play{opacity:1;transform:none}
+.frame .ttl{background-image:linear-gradient(var(--acc),var(--acc));background-size:0% 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .5s cubic-bezier(.2,.7,0,1)}
+.frame:hover .ttl{background-size:100% 2px}
+
+/* buttons */
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:transform .3s cubic-bezier(.2,.7,0,1),box-shadow .3s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 #EEE6D6}
+.btn-ink:hover{box-shadow:3px 3px 0 #110F0D}
+.navlink{text-decoration:none;position:relative}
+.navlink::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.7,0,.2,1)}
+.navlink:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* sprockets */
+.sprockets{height:16px;background:repeating-linear-gradient(90deg,transparent 0 10px,#EEE6D6 10px 24px,transparent 24px 34px);opacity:.9}
+.sprockets-ink{height:16px;background:repeating-linear-gradient(90deg,transparent 0 10px,#110F0D 10px 24px,transparent 24px 34px)}
+
+/* counter */
+@property --n{syntax:'<integer>';inherits:false;initial-value:101}
+@keyframes count{from{--n:0}to{--n:101}}
+.count{counter-reset:n var(--n);animation:count 2.4s cubic-bezier(.2,.7,0,1) .3s both}
+.count::before{content:counter(n)}
+
+input:focus,select:focus,textarea:focus{outline:3px solid var(--acc);outline-offset:2px}
+
+/* scroll-driven reveals (Chrome/Edge/Safari 18+); static elsewhere */
+@keyframes rv{from{opacity:0;transform:translateY(56px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes slide{from{transform:translateX(6%)}to{transform:translateX(-22%)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    .wipe{animation:wipe linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+    .strip{animation:slide linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    .count{animation:count linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+  }
+}
+@media (prefers-reduced-motion: reduce){.kam *{animation:none !important;transition:none !important}}
+
+:root{--acc:#B04A2C;--hi:#D9A441}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.err{color:#8E3B27;font-weight:700;margin:0}
+button[disabled]{opacity:.6;cursor:wait}
+@media (max-width:760px){
+ nav{padding:12px 20px!important}
+ .navlinks a.navlink{display:none}
+ .hero-in{padding:64px 20px 72px!important}
+ .wrap{padding-left:20px!important;padding-right:20px!important}
+ .g420{grid-template-columns:1fr!important}
+ .nikebody{border-left:none!important;border-top:1px solid #2E2A25}
+ .hint{display:none}
+ .nikebody .mono .serif{font-size:26px!important}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kamryn Amada Gaskin","url":"https://createwithkam.com","jobTitle":"Creative strategist, storyteller & photographer","email":"mailto:createwithkam@gmail.com","sameAs":["https://www.instagram.com/olesoulkam","https://www.tiktok.com/@olesoulkam","https://www.linkedin.com/in/kamryn-gaskin-471b5b187/","https://createwithkam.pixieset.com"]}</script>
+</head>
+<body>
+<div class="kam" style="font-family: 'Space Grotesk', system-ui, sans-serif; color: #EEE6D6; background: #110F0D; min-height: 100vh; overflow-x: hidden">
+<div class="grain" aria-hidden="true"></div>
+<div class="shutter" id="shutter" aria-hidden="true" hidden><span class="mono" id="dest"></span></div>
+
+<!-- HUD / NAV -->
+<header style="position: sticky; top: 0; z-index: 40; background: rgba(17,15,13,.82); backdrop-filter: blur(10px); border-bottom: 1px solid #2E2A25">
+<nav aria-label="Main" style="max-width: 1320px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 22px">
+<a href="#top" class="go" aria-label="Kam, back to top" style="display: block; text-decoration: none"><img src="img/kam-signature.png" alt="Kam" style="display: block; height: 46px; width: auto"></a>
+<span class="mono" style="font-size: 12px; color: #B8AE9C; display: flex; align-items: center; gap: 8px"><span class="blink" style="width: 9px; height: 9px; border-radius: 50%; background: var(--hi); display: inline-block"></span>REC · LA · 35MM</span>
+</div>
+<div class="navlinks" style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-size: 15px; font-weight: 500">
+<a href="#work" class="navlink go">Work</a>
+<a href="#lens" class="navlink go">Lens</a>
+<a href="#words" class="navlink go">Words</a>
+<a href="#screen" class="navlink go">Screen</a>
+<a href="#about" class="navlink go">About</a>
+<a href="#hire" class="btn go" style="background: var(--acc); color: #F3EADB; padding: 12px 20px; border-radius: 999px; font-weight: 700">Work with me</a>
+</div>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="top" class="flick" data-hero style="--mx: 72%; --my: 38%; position: relative; overflow: hidden; border-bottom: 1px solid #2E2A25; min-height: 780px">
+<div class="collage" aria-hidden="true" style="position: absolute; inset: 0; opacity: .13">
+<img src="img/kam-1.jpg" alt="" class="tile" style="left: 56%; top: 6%; width: 18%; aspect-ratio: 2 / 3; transform: rotate(-3deg)">
+<img src="img/kam-2.jpg" alt="" class="tile" style="left: 78%; top: 20%; width: 18%; aspect-ratio: 2 / 3; transform: rotate(3deg)">
+</div>
+<div class="collage spot" aria-hidden="true" style="position: absolute; inset: 0; opacity: .8">
+<img src="img/kam-1.jpg" alt="" class="tile" style="left: 56%; top: 6%; width: 18%; aspect-ratio: 2 / 3; transform: rotate(-3deg)">
+<img src="img/kam-2.jpg" alt="" class="tile" style="left: 78%; top: 20%; width: 18%; aspect-ratio: 2 / 3; transform: rotate(3deg)">
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,15,13,.92) 0%, rgba(17,15,13,.6) 42%, rgba(17,15,13,0) 70%); pointer-events: none"></div>
+<div class="glow" aria-hidden="true"><div class="glow-in"></div></div>
+<div class="hero-in" style="position: relative; max-width: 1320px; margin: 0 auto; padding: 96px 32px 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; pointer-events: none">
+<div style="flex: 0 1 820px; min-width: 0; pointer-events: auto">
+<p class="mono fu" style="margin: 0 0 28px; font-size: 13px; color: #B8AE9C; display: flex; flex-wrap: wrap; gap: 8px 24px"><span>SC. 01 — TAKE 01</span><span>Creative strategist / storyteller / photographer</span></p>
+<h1 class="serif" style="margin: 0; font-size: clamp(60px, 9vw, 144px); line-height: .92; letter-spacing: -.015em">
+<span class="line d1"><span>Hi, I'm Kam.</span></span>
+<span class="line d2"><span>A creative <span style="font-style: italic; color: var(--hi)" class="roller"><span><span>chameleon</span><span>strategist</span><span>storyteller</span><span>photographer</span><span>chameleon</span></span></span></span></span>
+<span class="line d3"><span style="color: #B8AE9C">in a digital world.</span></span>
+</h1>
+<p class="fu" style="margin: 36px 0 0; max-width: 600px; font-size: 20px; line-height: 1.55; color: #D9D0BF">Digital girl, film-camera heart. I help brands feel like culture: strategy by day, camera in hand by night, and a whole lot of turning hobbies into hustles in between. Pull up a chair.</p>
+<div class="fu" style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#hire" class="btn go" style="background: var(--acc); color: #F3EADB; font-weight: 700; font-size: 17px; padding: 17px 30px; border-radius: 999px">Hire me for a brand project <span aria-hidden="true">→</span></a>
+<a href="https://cal.com/createwithkam/free-20-min-discovery-call" class="btn" style="color: #EEE6D6; font-weight: 700; font-size: 17px; padding: 16px 30px; border-radius: 999px; border: 1.5px solid #EEE6D6">Book a shoot</a>
+</div>
+</div>
+</div>
+<p class="mono fu hint" aria-hidden="true" style="position: absolute; right: 32px; bottom: 24px; margin: 0; font-size: 11px; color: #B8AE9C">Move your cursor ↗ · KAM 400 · 00:00:24:12</p>
+</section>
+
+<!-- MARQUEE -->
+<div aria-hidden="true" style="overflow: hidden; background: var(--acc); color: #F3EADB; border-bottom: 1px solid #110F0D; padding: 16px 0">
+<div class="marq">
+<span class="serif" style="font-size: 34px; font-style: italic; white-space: nowrap; padding: 0 22px; display: flex; align-items: center; gap: 44px">Brand strategy<span style="font-family: 'Space Mono', monospace; font-style: normal; font-size: 18px">●</span></span><span class="serif" style="font-size: 34px; font-style: italic; white-space: nowrap; padding: 0 22px; display: flex; align-items: center; gap: 44px">Social<span style="font-family: 'Space Mono', monospace; font-style: normal; font-size: 18px">●</span></span><span class="serif" style="font-size: 34px; font-style: italic; white-space: nowrap; padding: 0 22px; display: flex; align-items: center; gap: 44px">Documentary photo<span style="font-family: 'Space Mono', monospace; font-style: normal; font-size: 18px">●</span></span><span class="serif" style="font-size: 34px; font-style: italic; white-space: nowrap; padding: 0 22px; display: flex; align-items: center; gap: 44px">Copy that sings<span style="font-family: 'Space Mono', monospace; font-style: normal; font-size: 18px">●</span></span><span class="serif" style="font-size: 34px; font-style: italic; white-space: nowrap; padding: 0 22px; display: flex; align-items: center; gap: 44px">On camera<span style="font-family: 'Space Mono', monospace; font-style: normal; font-size: 18px">●</span></span><span class="serif" style="font-size: 34px; font-style: italic; white-space: nowrap; padding: 0 22px; display: flex; align-items: center; gap: 44px">Culture first<span style="font-family: 'Space Mono', monospace; font-style: normal; font-size: 18px">●</span></span><span class="serif" style="font-size: 34px; font-style: italic; white-space: nowrap; padding: 0 22px; display: flex; align-items: center; gap: 44px">Brand strategy<span style="font-family: 'Space Mono', monospace; font-style: normal; font-size: 18px">●</span></span><span class="serif" style="font-size: 34px; font-style: italic; white-space: nowrap; padding: 0 22px; display: flex; align-items: center; gap: 44px">Social<span style="font-family: 'Space Mono', monospace; font-style: normal; font-size: 18px">●</span></span><span class="serif" style="font-size: 34px; font-style: italic; white-space: nowrap; padding: 0 22px; display: flex; align-items: center; gap: 44px">Documentary photo<span style="font-family: 'Space Mono', monospace; font-style: normal; font-size: 18px">●</span></span><span class="serif" style="font-size: 34px; font-style: italic; white-space: nowrap; padding: 0 22px; display: flex; align-items: center; gap: 44px">Copy that sings<span style="font-family: 'Space Mono', monospace; font-style: normal; font-size: 18px">●</span></span><span class="serif" style="font-size: 34px; font-style: italic; white-space: nowrap; padding: 0 22px; display: flex; align-items: center; gap: 44px">On camera<span style="font-family: 'Space Mono', monospace; font-style: normal; font-size: 18px">●</span></span><span class="serif" style="font-size: 34px; font-style: italic; white-space: nowrap; padding: 0 22px; display: flex; align-items: center; gap: 44px">Culture first<span style="font-family: 'Space Mono', monospace; font-style: normal; font-size: 18px">●</span></span>
+</div>
+</div>
+
+<!-- PICK A REEL -->
+<section aria-labelledby="doors" style="background: #EEE6D6; color: #110F0D">
+<div class="wrap" style="max-width: 1320px; margin: 0 auto; padding: 96px 32px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px">
+<h2 id="doors" class="serif" style="margin: 0; font-size: clamp(48px, 6vw, 88px); line-height: .95">Pick a reel, <span style="font-style: italic">any</span> reel.</h2>
+<p class="mono" style="margin: 0; font-size: 13px; color: #5E574C">04 reels · one Kam</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<a href="#work" class="reel rv go" style="display: block; background: #110F0D; color: #EEE6D6; border-radius: 4px; min-height: 300px">
+<div class="sprockets" aria-hidden="true" style="position: relative; z-index: 1; opacity: .25"></div>
+<div class="reel-in" style="padding: 26px 28px 30px; min-height: 268px; display: flex; flex-direction: column; justify-content: space-between">
+<span class="mono" style="font-size: 12px; display: flex; justify-content: space-between"><span>Reel 01</span><span>Work</span></span>
+<span><span class="serif" style="display: flex; align-items: baseline; justify-content: space-between; font-size: 46px; line-height: 1">Hire me<span class="arrow" aria-hidden="true" style="font-family: 'Space Grotesk', sans-serif; font-size: 26px">→</span></span>
+<span style="display: block; margin-top: 12px; font-size: 16px; line-height: 1.45">Brand, social &amp; experiential strategy for teams who want culture, not just content.</span></span>
+</div></a>
+<a href="#lens" class="reel rv go" style="display: block; background: #110F0D; color: #EEE6D6; border-radius: 4px; min-height: 300px">
+<div class="sprockets" aria-hidden="true" style="position: relative; z-index: 1; opacity: .25"></div>
+<div class="reel-in" style="padding: 26px 28px 30px; min-height: 268px; display: flex; flex-direction: column; justify-content: space-between">
+<span class="mono" style="font-size: 12px; display: flex; justify-content: space-between"><span>Reel 02</span><span>Lens</span></span>
+<span><span class="serif" style="display: flex; align-items: baseline; justify-content: space-between; font-size: 46px; line-height: 1">Book me<span class="arrow" aria-hidden="true" style="font-family: 'Space Grotesk', sans-serif; font-size: 26px">→</span></span>
+<span style="display: block; margin-top: 12px; font-size: 16px; line-height: 1.45">Documentary-style event, brand &amp; community photography.</span></span>
+</div></a>
+<a href="#words" class="reel rv go" style="display: block; background: #110F0D; color: #EEE6D6; border-radius: 4px; min-height: 300px">
+<div class="sprockets" aria-hidden="true" style="position: relative; z-index: 1; opacity: .25"></div>
+<div class="reel-in" style="padding: 26px 28px 30px; min-height: 268px; display: flex; flex-direction: column; justify-content: space-between">
+<span class="mono" style="font-size: 12px; display: flex; justify-content: space-between"><span>Reel 03</span><span>Words</span></span>
+<span><span class="serif" style="display: flex; align-items: baseline; justify-content: space-between; font-size: 46px; line-height: 1">Read me<span class="arrow" aria-hidden="true" style="font-family: 'Space Grotesk', sans-serif; font-size: 26px">→</span></span>
+<span style="display: block; margin-top: 12px; font-size: 16px; line-height: 1.45">Essays, analysis &amp; the occasional hot take on culture and media.</span></span>
+</div></a>
+<a href="#screen" class="reel rv go" style="display: block; background: #110F0D; color: #EEE6D6; border-radius: 4px; min-height: 300px">
+<div class="sprockets" aria-hidden="true" style="position: relative; z-index: 1; opacity: .25"></div>
+<div class="reel-in" style="padding: 26px 28px 30px; min-height: 268px; display: flex; flex-direction: column; justify-content: space-between">
+<span class="mono" style="font-size: 12px; display: flex; justify-content: space-between"><span>Reel 04</span><span>Screen</span></span>
+<span><span class="serif" style="display: flex; align-items: baseline; justify-content: space-between; font-size: 46px; line-height: 1">Watch me<span class="arrow" aria-hidden="true" style="font-family: 'Space Grotesk', sans-serif; font-size: 26px">→</span></span>
+<span style="display: block; margin-top: 12px; font-size: 16px; line-height: 1.45">Reels &amp; on-camera work.</span></span>
+</div></a>
+</div>
+</div>
+</section>
+
+<!-- SELECTED WORK -->
+<section id="work" style="border-top: 1px solid #2E2A25">
+<div class="wrap" style="max-width: 1320px; margin: 0 auto; padding: 104px 32px 96px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end; margin-bottom: 48px">
+<h2 class="serif" style="margin: 0; font-size: clamp(56px, 7vw, 104px); line-height: .92">Selected <span style="font-style: italic; color: var(--hi)">work</span></h2>
+<p style="margin: 0; max-width: 420px; font-size: 18px; line-height: 1.5; color: #D9D0BF">The corporate chapters and the creative labs. Same brain, different wardrobe.</p>
+</div>
+
+<article class="rv" style="display: flex; flex-wrap: wrap; border: 1px solid #2E2A25; background: #1A1714">
+<div style="flex: 1 1 420px; min-width: 0; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; position: relative; overflow: hidden">
+<span class="mono" style="font-size: 12px; color: #B8AE9C">Case 01 · Nike · 2022–2024</span>
+<div>
+<p class="serif" style="margin: 0; font-size: clamp(96px, 12vw, 180px); line-height: .85; color: var(--hi)"><span class="count"></span><span style="color: #EEE6D6; font-size: .4em">/102</span></p>
+<p class="mono" style="margin: 10px 0 0; font-size: 13px; color: #B8AE9C">Pitches &amp; videos greenlit</p>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; padding: 40px; border-left: 1px solid #2E2A25; display: flex; flex-direction: column; justify-content: space-between; gap: 24px" class="nikebody">
+<h3 class="serif" style="margin: 0; font-size: 44px; line-height: 1">Nike, frame by frame.</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #D9D0BF">As Digital Content Producer (2022–2024), I pitched, directed, wrote, styled and edited 60 short-form videos across 65 Nike projects, from Women's Week to Metcon 9 to Holiday '23. All but one of my 102 pitches and videos were greenlit, and the content was reused across Nike's global digital channels.</p>
+<div class="mono" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #2E2A25; border-bottom: 1px solid #2E2A25; font-size: 12px; color: #B8AE9C">
+<span style="padding: 14px 0"><span class="serif" style="display: block; font-size: 34px; color: #EEE6D6; text-transform: none; letter-spacing: 0">30</span>Paid partnership Reels</span>
+<span style="padding: 14px 0 14px 14px; border-left: 1px solid #2E2A25"><span class="serif" style="display: block; font-size: 34px; color: #EEE6D6; text-transform: none; letter-spacing: 0">1,655</span>Likes on @olesoulkam</span>
+<span style="padding: 14px 0 14px 14px; border-left: 1px solid #2E2A25"><span class="serif" style="display: block; font-size: 34px; color: #EEE6D6; text-transform: none; letter-spacing: 0">279</span>Comments</span>
+</div>
+<a href="https://www.instagram.com/olesoulkam/" class="btn" style="align-self: flex-start; color: #EEE6D6; border: 1.5px solid #EEE6D6; padding: 13px 24px; border-radius: 999px; font-weight: 700">Watch the Nike reels <span aria-hidden="true">→</span></a>
+</div>
+<div style="flex: 1 1 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; border-top: 1px solid #2E2A25; background: #2E2A25">
+<a href="https://www.instagram.com/olesoulkam/" class="frame" style="position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #1C1916">
+<img src="img/nike-store.jpg" alt="Kam striding past Nike shopping bags in a Nike store" class="cover" loading="lazy" style="object-position: 50% 40%">
+<span class="mono" style="position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: #EEE6D6; background: rgba(17,15,13,.7); padding: 3px 6px">Nike LA · 70s kicks</span></a>
+<a href="https://www.instagram.com/olesoulkam/" class="frame" style="position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #1C1916">
+<img src="img/nike-feelyourall.jpg" alt="Kam and a fellow creator posing in Nike sets against purple light" class="cover" loading="lazy" style="object-position: 50% 50%">
+<span class="mono" style="position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: #EEE6D6; background: rgba(17,15,13,.7); padding: 3px 6px">#FeelYourAll</span></a>
+<a href="https://www.instagram.com/olesoulkam/" class="frame" style="position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #1C1916">
+<img src="img/nike-hat.jpg" alt="Kam smiling under a Nike cap, pulling her hair out to the sides" class="cover" loading="lazy" style="object-position: 50% 35%">
+<span class="mono" style="position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: #EEE6D6; background: rgba(17,15,13,.7); padding: 3px 6px">Hat styling</span></a>
+</div>
+</article>
+
+<div class="rv" style="margin-top: 88px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end">
+<h3 class="serif" style="margin: 0; font-size: clamp(40px, 5vw, 64px); line-height: 1">At Imaginary Forces <span class="mono" style="font-size: 14px; color: var(--hi); vertical-align: middle">2021–2025</span></h3>
+<p style="margin: 0; max-width: 460px; font-size: 17px; line-height: 1.5; color: #D9D0BF">As Digital Brand Coordinator, I wrote the copy and ran the digital rollout for the studio's work.</p>
+</div>
+<p class="mono rv" style="margin: 40px 0 16px; font-size: 12px; color: var(--hi)">● Built by me</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 28px 20px">
+<a href="https://kamryngaskin.wixsite.com/create/writing" class="frame rv" style="color: #EEE6D6; display: flex; flex-direction: column; gap: 14px">
+<span style="position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #1C1916; border: 1px solid #2E2A25">
+<img src="img/if-museum.jpg" alt="Title slide: Urban Civil Rights Museum in Harlem" class="cover" loading="lazy">
+<span class="mono" style="position: absolute; top: 10px; left: 12px; font-size: 11px; color: #EEE6D6; background: rgba(17,15,13,.7); padding: 3px 6px">Deck · 04.22.24</span>
+<span class="play mono" style="position: absolute; bottom: 12px; right: 12px; font-size: 12px; background: var(--acc); color: #F3EADB; padding: 6px 10px">View case →</span></span>
+<span class="mono" style="font-size: 12px; color: var(--hi)">Imaginary Forces × Local Projects × National Urban League</span>
+<span class="serif" style="font-size: 40px; line-height: 1.05"><span class="ttl">Urban Civil Rights Museum in Harlem</span></span>
+<span style="font-size: 16px; line-height: 1.5; color: #B8AE9C">I built the visual development pitch deck for a new museum honoring the civil rights movement.</span></a>
+<a href="https://kamryngaskin.wixsite.com/create/writing" class="frame rv" style="color: #EEE6D6; display: flex; flex-direction: column; gap: 14px">
+<span style="position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #1C1916; border: 1px solid #2E2A25">
+<img src="img/if-bhm.jpg" alt="Black History Month lettering filled with portraits of Black icons" class="cover" loading="lazy">
+<span class="mono" style="position: absolute; top: 10px; left: 12px; font-size: 11px; color: #EEE6D6; background: rgba(17,15,13,.7); padding: 3px 6px">Deck · Feb 2023</span>
+<span class="play mono" style="position: absolute; bottom: 12px; right: 12px; font-size: 12px; background: var(--acc); color: #F3EADB; padding: 6px 10px">View case →</span></span>
+<span class="mono" style="font-size: 12px; color: var(--hi)">Imaginary Forces</span>
+<span class="serif" style="font-size: 40px; line-height: 1.05"><span class="ttl">Black History Month 2023</span></span>
+<span style="font-size: 16px; line-height: 1.5; color: #B8AE9C">I built the studio’s editorial social campaign for Black History Month.</span></a>
+</div>
+<p class="mono rv" style="margin: 56px 0 16px; font-size: 12px; color: var(--hi)">● Launch copy &amp; digital rollout</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px 16px">
+<a href="https://kamryngaskin.wixsite.com/create/writing" class="frame rv" style="color: #EEE6D6; display: flex; flex-direction: column; gap: 12px">
+<span style="position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #1C1916; border: 1px solid #2E2A25">
+<img src="img/if-barbie.jpg" alt="Barbie movie logo" class="cover" loading="lazy">
+<span class="mono" style="position: absolute; top: 8px; left: 10px; font-size: 10px; color: #EEE6D6; background: rgba(17,15,13,.7); padding: 3px 6px">00:01:04</span>
+<span class="play mono" style="position: absolute; bottom: 10px; right: 10px; font-size: 11px; background: var(--acc); color: #F3EADB; padding: 5px 8px">View case →</span></span>
+<span class="mono" style="font-size: 11px; color: var(--hi)">Warner Bros.</span>
+<span class="serif" style="font-size: 26px; line-height: 1.05"><span class="ttl">Barbie</span></span>
+<span style="font-size: 14px; line-height: 1.5; color: #B8AE9C">Copy &amp; digital rollout of the marketing case study.</span></a>
+<a href="https://kamryngaskin.wixsite.com/create/writing" class="frame rv" style="color: #EEE6D6; display: flex; flex-direction: column; gap: 12px">
+<span style="position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #1C1916; border: 1px solid #2E2A25">
+<img src="img/if-primetime.jpg" alt="Team USA javelin thrower over the Paris skyline at night" class="cover" loading="lazy">
+<span class="mono" style="position: absolute; top: 8px; left: 10px; font-size: 10px; color: #EEE6D6; background: rgba(17,15,13,.7); padding: 3px 6px">00:02:16</span>
+<span class="play mono" style="position: absolute; bottom: 10px; right: 10px; font-size: 11px; background: var(--acc); color: #F3EADB; padding: 5px 8px">View case →</span></span>
+<span class="mono" style="font-size: 11px; color: var(--hi)">NBC · Paris 2024</span>
+<span class="serif" style="font-size: 26px; line-height: 1.05"><span class="ttl">Primetime in Paris</span></span>
+<span style="font-size: 14px; line-height: 1.5; color: #B8AE9C">Social &amp; website copy, campaign strategy.</span></a>
+<a href="https://kamryngaskin.wixsite.com/create/writing" class="frame rv" style="color: #EEE6D6; display: flex; flex-direction: column; gap: 12px">
+<span style="position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #1C1916; border: 1px solid #2E2A25">
+<img src="img/if-isbw.jpg" alt="Animated small-business heroes climbing a giant vine" class="cover" loading="lazy">
+<span class="mono" style="position: absolute; top: 8px; left: 10px; font-size: 10px; color: #EEE6D6; background: rgba(17,15,13,.7); padding: 3px 6px">00:03:31</span>
+<span class="play mono" style="position: absolute; bottom: 10px; right: 10px; font-size: 11px; background: var(--acc); color: #F3EADB; padding: 5px 8px">View case →</span></span>
+<span class="mono" style="font-size: 11px; color: var(--hi)">Google</span>
+<span class="serif" style="font-size: 26px; line-height: 1.05"><span class="ttl">Small Business Week</span></span>
+<span style="font-size: 14px; line-height: 1.5; color: #B8AE9C">Launch copy &amp; digital content.</span></a>
+<a href="https://kamryngaskin.wixsite.com/create/writing" class="frame rv" style="color: #EEE6D6; display: flex; flex-direction: column; gap: 12px">
+<span style="position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #1C1916; border: 1px solid #2E2A25">
+<img src="img/if-otherblackgirl.jpg" alt="Silhouette profile on magenta with the show title" class="cover" loading="lazy">
+<span class="mono" style="position: absolute; top: 8px; left: 10px; font-size: 10px; color: #EEE6D6; background: rgba(17,15,13,.7); padding: 3px 6px">00:04:47</span>
+<span class="play mono" style="position: absolute; bottom: 10px; right: 10px; font-size: 11px; background: var(--acc); color: #F3EADB; padding: 5px 8px">View case →</span></span>
+<span class="mono" style="font-size: 11px; color: var(--hi)">Hulu</span>
+<span class="serif" style="font-size: 26px; line-height: 1.05"><span class="ttl">The Other Black Girl</span></span>
+<span style="font-size: 14px; line-height: 1.5; color: #B8AE9C">Launch copy &amp; social.</span></a>
+<a href="https://kamryngaskin.wixsite.com/create/writing" class="frame rv" style="color: #EEE6D6; display: flex; flex-direction: column; gap: 12px">
+<span style="position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #1C1916; border: 1px solid #2E2A25">
+<img src="img/if-hackinggoogle.jpg" alt="Dark 3D room with a single glowing laptop" class="cover" loading="lazy">
+<span class="mono" style="position: absolute; top: 8px; left: 10px; font-size: 10px; color: #EEE6D6; background: rgba(17,15,13,.7); padding: 3px 6px">00:07:08</span>
+<span class="play mono" style="position: absolute; bottom: 10px; right: 10px; font-size: 11px; background: var(--acc); color: #F3EADB; padding: 5px 8px">View case →</span></span>
+<span class="mono" style="font-size: 11px; color: var(--hi)">Google Creative Lab</span>
+<span class="serif" style="font-size: 26px; line-height: 1.05"><span class="ttl">Hacking Google</span></span>
+<span style="font-size: 14px; line-height: 1.5; color: #B8AE9C">Copy &amp; digital rollout.</span></a>
+</div>
+
+<div style="margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px">
+<a href="https://flowabode.com" class="frame rv" style="color: #EEE6D6; border: 1px solid #2E2A25; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; min-height: 240px; background: #1A1714">
+<span class="mono" style="font-size: 12px; color: #B8AE9C">Case 03 · Commerce lab</span>
+<span><span class="serif ttl" style="font-size: 52px; line-height: 1">Flow Abode</span><span style="display: block; margin-top: 12px; font-size: 16px; line-height: 1.5; color: #D9D0BF">Building a wellness brand from zero: positioning, supplier partnerships &amp; a storefront with a point of view.</span></span>
+</a>
+<div class="rv" style="color: #EEE6D6; border: 1px dashed #4A443C; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; min-height: 240px">
+<span class="mono" style="font-size: 12px; color: #B8AE9C; display: flex; justify-content: space-between"><span>Case 04 · App lab</span><span style="color: var(--hi)">● In beta</span></span>
+<span><span class="serif" style="display: block; font-size: 52px; line-height: 1">Marked</span><span style="display: block; margin-top: 12px; font-size: 16px; line-height: 1.5; color: #D9D0BF">An app for SAG-AFTRA performers: a verified record of every job, union or not, and a clear path into the union. Every day you work leaves a mark.</span></span>
+<span style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="https://markedonset.com" class="btn" style="background: var(--acc); color: #F3EADB; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 999px">Performers: join the beta →</a>
+<a href="https://industry.markedonset.com" class="btn" style="color: #EEE6D6; border: 1.5px solid #EEE6D6; font-weight: 700; font-size: 15px; padding: 11px 20px; border-radius: 999px">Industry: join the beta →</a>
+</span>
+</div>
+</div>
+<a href="https://kamryngaskin.wixsite.com/create/writing" class="navlink" style="display: inline-block; margin-top: 36px; font-weight: 700; font-size: 16px">See the full archive: Palm Royale, Spider-Man, Percy Jackson &amp; more →</a>
+</div>
+</section>
+
+<!-- LENS: filmstrip -->
+<section id="lens" style="background: #EEE6D6; color: #110F0D; overflow: hidden">
+<div class="wrap" style="max-width: 1320px; margin: 0 auto; padding: 104px 32px 40px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+<h2 class="serif" style="margin: 0; font-size: clamp(56px, 7vw, 104px); line-height: .92">Through the <span style="font-style: italic">lens</span></h2>
+<p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.5; color: #3A352E">The glance, the gathering, the grit &amp; the grace. Documentary-style work celebrating BIPOC stories.</p>
+</div>
+</div>
+<div style="overflow-x: auto; padding: 24px 0 8px">
+<div class="strip" style="display: flex; flex-direction: column; width: max-content; background: #110F0D; padding: 0 0 0 32px">
+<div class="sprockets" aria-hidden="true" style="margin: 10px 0"></div>
+<div style="display: flex; gap: 14px; padding-right: 32px">
+<a href="https://createwithkam.pixieset.com/redbulldanceworldfinals2025/" class="frame" style="width: 300px; color: #EEE6D6; display: flex; flex-direction: column; gap: 10px; padding-bottom: 6px">
+<span style="position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #1C1916">
+<img src="img/lens-redbull.jpg" alt="Breakdancer mid-freeze on the Red Bull stage" class="cover" loading="lazy" style="object-position: 62% 50%">
+<span class="play mono" style="position: absolute; bottom: 12px; left: 12px; font-size: 12px; background: var(--acc); color: #F3EADB; padding: 6px 10px">View gallery →</span></span>
+<span class="mono" style="font-size: 11px; display: flex; justify-content: space-between; color: #B8AE9C"><span>Event</span><span style="color: var(--hi)">▸ 01A</span></span>
+<span class="serif" style="font-size: 24px; line-height: 1.1">Red Bull Dance Your Style World Finals 2025</span></a>
+<a href="https://createwithkam.pixieset.com/mcdonaldsbts100525/" class="frame" style="width: 300px; color: #EEE6D6; display: flex; flex-direction: column; gap: 10px; padding-bottom: 6px">
+<span style="position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #1C1916">
+<img src="img/lens-mcdonalds.jpg" alt="Camera bike tracking a long jumper on a track" class="cover" loading="lazy" style="object-position: 78% 50%">
+<span class="play mono" style="position: absolute; bottom: 12px; left: 12px; font-size: 12px; background: var(--acc); color: #F3EADB; padding: 6px 10px">View gallery →</span></span>
+<span class="mono" style="font-size: 11px; display: flex; justify-content: space-between; color: #B8AE9C"><span>Brand</span><span style="color: var(--hi)">▸ 02A</span></span>
+<span class="serif" style="font-size: 24px; line-height: 1.1">McDonald’s “The Longest Jump”</span></a>
+<a href="https://createwithkam.pixieset.com/honoringbisabutler/" class="frame" style="width: 300px; color: #EEE6D6; display: flex; flex-direction: column; gap: 10px; padding-bottom: 6px">
+<span style="position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #1C1916">
+<img src="img/lens-bisa.jpg" alt="Three women posing on set beside a cinema camera" class="cover" loading="lazy" style="object-position: 50% 50%">
+<span class="play mono" style="position: absolute; bottom: 12px; left: 12px; font-size: 12px; background: var(--acc); color: #F3EADB; padding: 6px 10px">View gallery →</span></span>
+<span class="mono" style="font-size: 11px; display: flex; justify-content: space-between; color: #B8AE9C"><span>Advocacy</span><span style="color: var(--hi)">▸ 03A</span></span>
+<span class="serif" style="font-size: 24px; line-height: 1.1">Honoring Bisa Butler</span></a>
+<a href="https://createwithkam.pixieset.com/juneteenthinleimertpark/" class="frame" style="width: 300px; color: #EEE6D6; display: flex; flex-direction: column; gap: 10px; padding-bottom: 6px">
+<span style="position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #1C1916">
+<img src="img/lens-juneteenth.jpg" alt="Woman laughing in the sun outside a storefront" class="cover" loading="lazy" style="object-position: 55% 40%">
+<span class="play mono" style="position: absolute; bottom: 12px; left: 12px; font-size: 12px; background: var(--acc); color: #F3EADB; padding: 6px 10px">View gallery →</span></span>
+<span class="mono" style="font-size: 11px; display: flex; justify-content: space-between; color: #B8AE9C"><span>Community</span><span style="color: var(--hi)">▸ 04A</span></span>
+<span class="serif" style="font-size: 24px; line-height: 1.1">Juneteenth in Leimert Park</span></a>
+<a href="https://createwithkam.pixieset.com/nbaasw2026/" class="frame" style="width: 300px; color: #EEE6D6; display: flex; flex-direction: column; gap: 10px; padding-bottom: 6px">
+<span style="position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #1C1916">
+<img src="img/lens-nba.jpg" alt="Kids playing pickup basketball under an AND1 hoop" class="cover" loading="lazy" style="object-position: 40% 50%">
+<span class="play mono" style="position: absolute; bottom: 12px; left: 12px; font-size: 12px; background: var(--acc); color: #F3EADB; padding: 6px 10px">View gallery →</span></span>
+<span class="mono" style="font-size: 11px; display: flex; justify-content: space-between; color: #B8AE9C"><span>Event</span><span style="color: var(--hi)">▸ 05A</span></span>
+<span class="serif" style="font-size: 24px; line-height: 1.1">NBA All-Star Weekend 2026</span></a>
+<a href="https://createwithkam.pixieset.com/thegettyattasteofsoul2025/" class="frame" style="width: 300px; color: #EEE6D6; display: flex; flex-direction: column; gap: 10px; padding-bottom: 6px">
+<span style="position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #1C1916">
+<img src="img/lens-getty.jpg" alt="Getty workshop tent with Van Gogh irises inside" class="cover" loading="lazy" style="object-position: 50% 50%">
+<span class="play mono" style="position: absolute; bottom: 12px; left: 12px; font-size: 12px; background: var(--acc); color: #F3EADB; padding: 6px 10px">View gallery →</span></span>
+<span class="mono" style="font-size: 11px; display: flex; justify-content: space-between; color: #B8AE9C"><span>Culture</span><span style="color: var(--hi)">▸ 06A</span></span>
+<span class="serif" style="font-size: 24px; line-height: 1.1">The Getty at the 20th Annual Taste of Soul</span></a>
+</div>
+<div class="sprockets" aria-hidden="true" style="margin: 10px 0"></div>
+</div>
+</div>
+<div class="wrap" style="max-width: 1320px; margin: 0 auto; padding: 32px 32px 104px">
+<a href="https://createwithkam.pixieset.com" class="btn btn-ink" style="background: #110F0D; color: #EEE6D6; font-weight: 700; font-size: 17px; padding: 17px 30px; border-radius: 999px">See the full archive — 20+ galleries <span aria-hidden="true">→</span></a>
+</div>
+</section>
+
+<!-- WORDS + SCREEN -->
+<section style="border-top: 1px solid #2E2A25">
+<div class="wrap" style="max-width: 1320px; margin: 0 auto; padding: 104px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 20px">
+<div id="words" class="rv" style="max-width: 720px; background: #EEE6D6; color: #110F0D; padding: 40px; display: flex; flex-direction: column; gap: 22px; transform: rotate(-1deg)">
+<span class="mono" style="font-size: 12px; color: #5E574C">Index card · Words</span>
+<h2 class="serif" style="margin: 0; font-size: 64px; line-height: .95">Words</h2>
+<ul style="margin: 0; padding: 0; list-style: none; font-size: 18px; line-height: 1.4">
+<li style="border-top: 1px solid #110F0D; padding: 14px 0">Flipping the Script: what campus tours really sell</li>
+<li style="border-top: 1px solid #110F0D; padding: 14px 0">Remembering Ray Porter</li>
+<li style="border-top: 1px solid #110F0D; border-bottom: 1px solid #110F0D; padding: 14px 0">The Will to Overcome: on Maya Angelou's "Still I Rise"</li>
+</ul>
+<a href="https://kamryngaskin.wixsite.com/create/writing" class="navlink" style="align-self: flex-start; font-weight: 700; font-size: 16px">Browse the archive →</a>
+</div>
+</div>
+</section>
+
+<!-- SCREEN: acting reels -->
+<section id="screen" style="border-top: 1px solid #2E2A25; background: #0B0A08">
+<div class="wrap" style="max-width: 1320px; margin: 0 auto; padding: 104px 32px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px">
+<div>
+<span class="mono" style="font-size: 12px; color: #B8AE9C; display: flex; align-items: center; gap: 8px"><span style="width: 9px; height: 9px; border-radius: 50%; background: var(--hi); display: inline-block"></span>Now playing · Screen</span>
+<h2 class="serif" style="margin: 14px 0 0; font-size: clamp(56px, 7vw, 104px); line-height: .92">On <span style="font-style: italic; color: var(--hi)">screen</span></h2>
+</div>
+<p style="margin: 0; max-width: 440px; font-size: 18px; line-height: 1.5; color: #D9D0BF">Two reels, two sides of me: the dramatic one and the one who sells you snacks with a straight face.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 28px 20px">
+<figure class="wipe" style="margin: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="position: relative; background: #000; border: 1px solid #2E2A25">
+<div class="sprockets" aria-hidden="true" style="opacity: .18"></div>
+<video src="media/theatrical-reel.mp4" poster="img/theatrical-poster.jpg" controls preload="none" playsinline style="display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; object-fit: contain" aria-label="Kamryn Gaskin theatrical reel"></video>
+<div class="sprockets" aria-hidden="true" style="opacity: .18"></div></div>
+<figcaption style="display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; align-items: baseline">
+<span class="serif" style="font-size: 34px; line-height: 1">Theatrical</span><span class="mono" style="font-size: 12px; color: #B8AE9C">Reel · 2:01</span>
+<span style="flex-basis: 100%; font-size: 15px; color: #D9D0BF">Represented by <span style="color: var(--hi); font-weight: 700">Sovereign Talent Group</span></span></figcaption></figure>
+<figure class="wipe" style="margin: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="position: relative; background: #000; border: 1px solid #2E2A25">
+<div class="sprockets" aria-hidden="true" style="opacity: .18"></div>
+<video src="media/commercial-reel.mp4" poster="img/commercial-poster.jpg" controls preload="none" playsinline style="display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; object-fit: contain" aria-label="Kamryn Gaskin commercial reel"></video>
+<div class="sprockets" aria-hidden="true" style="opacity: .18"></div></div>
+<figcaption style="display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; align-items: baseline">
+<span class="serif" style="font-size: 34px; line-height: 1">Commercial</span><span class="mono" style="font-size: 12px; color: #B8AE9C">Reel · 2:30</span>
+<span style="flex-basis: 100%; font-size: 15px; color: #D9D0BF">Represented by <span style="color: var(--hi); font-weight: 700">Daniel Hoff Agency</span></span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<!-- ABOUT / CHAPTERS -->
+<section id="about" style="background: #EEE6D6; color: #110F0D">
+<div class="wrap" style="max-width: 1320px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div class="rv" style="flex: 1 1 340px">
+<span class="mono" style="font-size: 12px; color: #5E574C">Scene selection</span>
+<h2 class="serif" style="margin: 12px 0 0; font-size: clamp(56px, 7vw, 96px); line-height: .92">The <span style="font-style: italic">journey</span>, so far</h2>
+</div>
+<ol style="flex: 999 1 600px; min-width: 0; margin: 0; padding: 0; list-style: none">
+<li class="rv" style="border-top: 1px solid #110F0D; padding: 24px 0; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline">
+<span class="mono" style="flex: 0 0 70px; font-size: 13px; color: #5E574C">CH.01</span><span class="serif" style="flex: 0 0 240px; font-size: 30px; line-height: 1.05">Jersey roots</span><span style="flex: 1 1 260px; font-size: 17px; line-height: 1.5">Raised to be an athlete, an artist &amp; a student, all at once.</span></li>
+<li class="rv" style="border-top: 1px solid #110F0D; padding: 24px 0; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline">
+<span class="mono" style="flex: 0 0 70px; font-size: 13px; color: #5E574C">CH.02</span><span class="serif" style="flex: 0 0 240px; font-size: 30px; line-height: 1.05">The Alabama chapter</span><span style="flex: 1 1 260px; font-size: 17px; line-height: 1.5">B.A. in Communication Studies &amp; African American Studies, University of Alabama (2020).</span></li>
+<li class="rv" style="border-top: 1px solid #110F0D; padding: 24px 0; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline">
+<span class="mono" style="flex: 0 0 70px; font-size: 13px; color: #5E574C">CH.03</span><span class="serif" style="flex: 0 0 240px; font-size: 30px; line-height: 1.05">USC Annenberg</span><span style="flex: 1 1 260px; font-size: 17px; line-height: 1.5">M.S. in Digital Social Media (2022), plus my first short film, Reworked.</span></li>
+<li class="rv" style="border-top: 1px solid #110F0D; padding: 24px 0; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline">
+<span class="mono" style="flex: 0 0 70px; font-size: 13px; color: #5E574C">CH.04</span><span class="serif" style="flex: 0 0 240px; font-size: 30px; line-height: 1.05">Corporate creative</span><span style="flex: 1 1 260px; font-size: 17px; line-height: 1.5">Imaginary Forces (2021–2025) &amp; Nike (2022–2024): title campaigns for Apple TV+, Hulu, Google &amp; NBC, plus 60 videos for Nike, with 101 of 102 submissions greenlit.</span></li>
+<li class="rv" style="border-top: 1px solid #110F0D; padding: 24px 0; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline">
+<span class="mono" style="flex: 0 0 70px; font-size: 13px; color: #5E574C">CH.05</span><span class="serif" style="flex: 0 0 240px; font-size: 30px; line-height: 1.05">LA, now</span><span style="flex: 1 1 260px; font-size: 17px; line-height: 1.5">Freelance creative producer &amp; documentary photographer. 2025 Artists as Catalyst grant recipient and Hollywood Black Film Festival Pitchathon selection.</span></li>
+</ol>
+</div>
+</section>
+
+<!-- WORK WITH ME: slate -->
+<section id="hire" style="position: relative; overflow: hidden; border-top: 1px solid #2E2A25">
+<div class="leak" aria-hidden="true" style="top: auto; bottom: -30%; left: -15%; right: auto"></div>
+<div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 56px">
+<div class="rv" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<h2 class="serif" style="margin: 0; font-size: clamp(64px, 8vw, 120px); line-height: .9">Let's make <span style="font-style: italic; color: var(--hi)">something</span>.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #D9D0BF">Tell me what you're dreaming up. I'll reply within 2 business days, probably with too many ideas.</p>
+<ul style="margin: 0; padding: 0; list-style: none; font-size: 18px">
+<li style="border-top: 1px solid #3A352E; padding: 16px 0; display: flex; justify-content: space-between; gap: 16px"><span>Brand &amp; social strategy</span><span class="mono" style="font-size: 14px; color: #B8AE9C">from $2,500 / project</span></li>
+<li style="border-top: 1px solid #3A352E; padding: 16px 0; display: flex; justify-content: space-between; gap: 16px"><span>Logos &amp; brand identity</span><span class="mono" style="font-size: 14px; color: #B8AE9C">from $750</span></li>
+<li style="border-top: 1px solid #3A352E; padding: 16px 0; display: flex; justify-content: space-between; gap: 16px"><span>Event &amp; brand photography</span><span class="mono" style="font-size: 14px; color: #B8AE9C">from $200 / hr</span></li>
+<li style="border-top: 1px solid #3A352E; border-bottom: 1px solid #3A352E; padding: 16px 0; display: flex; justify-content: space-between; gap: 16px"><span>Creative consulting session</span><span class="mono" style="font-size: 14px; color: #B8AE9C">$250 / 90 min</span></li>
+</ul>
+<a href="https://cal.com/createwithkam/free-20-min-discovery-call" class="navlink" style="align-self: flex-start; font-weight: 700; font-size: 16px">Let's talk it through, book a FREE 20 min call →</a>
+</div>
+<form id="contact" class="rv" style="flex: 1 1 440px; min-width: 0; background: #EEE6D6; color: #110F0D; display: flex; flex-direction: column">
+<div class="clapper" aria-hidden="true">
+<div class="clapbase"></div>
+<div class="clapstick" id="clapstick"></div>
+<span class="hinge"></span>
+</div>
+<div class="mono" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 2px solid #110F0D; font-size: 12px">
+<span style="padding: 12px 16px; border-right: 2px solid #110F0D">Prod: Your project</span>
+<span style="padding: 12px 16px; border-right: 2px solid #110F0D">Scene: 01</span>
+<span style="padding: 12px 16px">Take: 01<span id="printit" hidden style="color: #8E3B27"> · Print it!</span></span>
+</div>
+<div style="padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<p class="serif takein" id="sent" role="status" hidden style="margin: 0; font-size: 40px; line-height: 1.1">That's a take! Talk soon.</p><p class="err" id="formerr" role="alert" hidden>Hmm, that didn't send. Email me at <a href="mailto:createwithkam@gmail.com">createwithkam@gmail.com</a> instead.</p>
+<label for="nm" style="font-weight: 700; font-size: 15px">Your name</label>
+<input id="nm" name="name" type="text" required autocomplete="name" style="font: inherit; font-size: 17px; padding: 14px 16px; border: 1.5px solid #110F0D; border-radius: 0; background: #FFFFFF">
+<label for="em" style="font-weight: 700; font-size: 15px">Email</label>
+<input id="em" name="email" type="email" required autocomplete="email" style="font: inherit; font-size: 17px; padding: 14px 16px; border: 1.5px solid #110F0D; border-radius: 0; background: #FFFFFF">
+<label for="kind" style="font-weight: 700; font-size: 15px">What are we making?</label>
+<select id="kind" name="project" style="font: inherit; font-size: 17px; padding: 14px 16px; border: 1.5px solid #110F0D; border-radius: 0; background: #FFFFFF">
+<option>Strategy &amp; storytelling</option>
+<option>Logos &amp; brand identity</option>
+<option>Photography &amp; event coverage</option>
+<option>Film &amp; video</option>
+<option>Copy &amp; content</option>
+<option>Something weird &amp; wonderful</option>
+</select>
+<label for="budget" style="font-weight: 700; font-size: 15px">Budget range</label>
+<select id="budget" name="budget" style="font: inherit; font-size: 17px; padding: 14px 16px; border: 1.5px solid #110F0D; border-radius: 0; background: #FFFFFF">
+<option>Under $1,000</option>
+<option>$1,000 – $3,000</option>
+<option>$3,000 – $7,500</option>
+<option>$7,500 – $15,000</option>
+<option>$15,000+</option>
+<option>Let's collaborate (trade, partnership or passion project)</option>
+</select>
+<label for="msg" style="font-weight: 700; font-size: 15px">Tell me the story</label>
+<textarea id="msg" name="message" required rows="4" style="font: inherit; font-size: 17px; padding: 14px 16px; border: 1.5px solid #110F0D; border-radius: 0; background: #FFFFFF"></textarea>
+<input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="btn btn-ink" style="justify-content: center; font: inherit; font-weight: 700; font-size: 17px; padding: 17px 28px; border-radius: 999px; border: 1.5px solid #110F0D; background: var(--acc); color: #F3EADB; cursor: pointer">Action! Send it my way</button>
+</div>
+</form>
+</div>
+</section>
+
+<!-- FOOTER: credits -->
+<footer style="border-top: 1px solid #2E2A25">
+<div class="wrap" style="max-width: 1320px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: flex-end">
+<form id="join" style="display: flex; flex-direction: column; gap: 10px; min-width: min(300px, 100%)">
+<label for="news" class="mono" style="font-size: 12px; color: #B8AE9C">Notes from the in-between · newsletter</label>
+<div style="display: flex; gap: 8px">
+<input id="news" name="email" type="email" required placeholder="you@email.com" style="flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 12px 16px; border: 1.5px solid #EEE6D6; border-radius: 999px; background: transparent; color: #EEE6D6">
+<button type="submit" class="btn" style="font: inherit; font-weight: 700; font-size: 16px; padding: 12px 22px; border-radius: 999px; border: none; background: var(--acc); color: #F3EADB; cursor: pointer" id="joinbtn">Join</button>
+</div>
+</form>
+<div style="display: flex; gap: 24px; font-weight: 500; font-size: 16px">
+<a href="https://www.instagram.com/olesoulkam" class="navlink go">Instagram</a>
+<a href="https://www.tiktok.com/@olesoulkam" class="navlink go">TikTok</a>
+<a href="https://www.linkedin.com/in/kamryn-gaskin-471b5b187/" class="navlink go">LinkedIn</a>
+<a href="mailto:createwithkam@gmail.com" class="navlink go">Email</a>
+</div>
+</div>
+<div class="rv" style="max-width: 1320px; margin: 0 auto; padding: 0 32px 24px">
+<p class="serif" style="margin: 0; font-size: clamp(96px, 18vw, 280px); line-height: .8; font-style: italic; letter-spacing: -.02em">That's a wrap<span style="color: var(--hi)">.</span></p>
+</div>
+<div class="mono" style="max-width: 1320px; margin: 0 auto; padding: 16px 32px 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 11px; color: #8A8275; border-top: 1px solid #2E2A25"><span>© Create with Kam</span><span>Shot on location · Los Angeles</span><span>Fin.</span></div>
+</footer>
+</div>
+<script>
+(function(){
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var EP = 'https://formsubmit.co/ajax/createwithkam@gmail.com';
+var labels = {'#top':'Top','#work':'Work','#lens':'Lens','#words':'Words','#screen':'Screen','#about':'About','#hire':'Work with me'};
+var sh = document.getElementById('shutter'), dest = document.getElementById('dest');
+document.querySelectorAll('a.go').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var h = a.getAttribute('href'); if (!h || h[0] !== '#' || reduce) return;
+    var t = document.querySelector(h); if (!t) return;
+    e.preventDefault(); dest.textContent = 'Reel change ▸ ' + (labels[h] || '');
+    sh.hidden = true; void sh.offsetWidth; sh.hidden = false;
+    setTimeout(function(){ t.scrollIntoView({behavior:'instant', block:'start'}); history.replaceState(null,'',h); }, 420);
+    setTimeout(function(){ sh.hidden = true; }, 960);
+  });
+});
+var hero = document.querySelector('[data-hero]');
+if (hero) hero.addEventListener('mousemove', function(e){
+  var r = hero.getBoundingClientRect();
+  hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+});
+function post(data){ return fetch(EP, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data)}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ if (String(j.success) !== 'true') throw 0; }); }
+var f = document.getElementById('contact');
+f.addEventListener('submit', function(e){
+  e.preventDefault(); if (f._honey.value) return;
+  var b = f.querySelector('button[type=submit]'); b.disabled = true; document.getElementById('formerr').hidden = true;
+  post({_subject:'New project inquiry: ' + f.project.value + ' (' + f.name.value + ')', _template:'table', _replyto:f.email.value,
+        name:f.name.value, email:f.email.value, project:f.project.value, budget:f.budget.value, message:f.message.value})
+  .then(function(){
+    document.getElementById('clapstick').classList.add('clap'); document.getElementById('sent').hidden = false; document.getElementById('printit').hidden = false;
+    b.textContent = "Sent! That's a wrap on take one"; f.reset();
+  }).catch(function(){ document.getElementById('formerr').hidden = false; b.disabled = false; });
+});
+var j = document.getElementById('join');
+j.addEventListener('submit', function(e){
+  e.preventDefault(); var b = document.getElementById('joinbtn'); b.disabled = true;
+  post({_subject:'Newsletter signup', _template:'table', email:j.email.value, list:'Notes from the in-between'})
+  .then(function(){ b.textContent = "You're in ✓"; j.email.value=''; })
+  .catch(function(){ b.disabled = false; b.textContent = 'Try again'; });
+});
+})();
+</script>
+</body>
+</html>
