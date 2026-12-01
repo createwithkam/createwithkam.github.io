@@ -177,7 +177,7 @@ button[disabled]{opacity:.6;cursor:wait}
 <nav aria-label="Main" style="max-width: 1320px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; justify-content: space-between">
 <div style="display: flex; align-items: center; gap: 22px">
 <a href="#top" class="go" aria-label="Kam, back to top" style="display: block; text-decoration: none"><img src="img/kam-signature.png" alt="Kam" style="display: block; height: 46px; width: auto"></a>
-<span class="mono" style="font-size: 12px; color: #B8AE9C; display: flex; align-items: center; gap: 8px"><span class="blink" style="width: 9px; height: 9px; border-radius: 50%; background: var(--hi); display: inline-block"></span><span data-rec="full">REC · NJ · LA-BASED</span></span>
+<span class="mono" style="font-size: 12px; color: #B8AE9C; display: flex; align-items: center; gap: 8px"><span class="blink" style="width: 9px; height: 9px; border-radius: 50%; background: var(--hi); display: inline-block"></span><span data-rec="full">REC ·<span class="city">LA</span><span class="city on">NJ</span><span class="city">NY</span><span class="city">ATL</span></span></span>
 </div>
 <div class="navlinks" style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-size: 15px; font-weight: 500">
 <a href="#work" class="navlink go">Work</a>
@@ -652,6 +652,6 @@ j.addEventListener('submit', function(e){
 });
 })();
 </script>
-<script>(function(){fetch('/loc.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(l){var r=(l.rec||'LA').trim(),h=(l.home||'LA').trim(),same=r.toUpperCase()===h.toUpperCase();document.querySelectorAll('[data-rec]').forEach(function(e){var full=e.getAttribute('data-rec')==='full';e.textContent=same?('REC · '+h+(full?' · 35MM':'')):('REC · '+r+' · '+h+'-BASED')})}).catch(function(){})})();</script>
+<style>.city{margin-left:.55em;opacity:.38;transition:opacity .4s,color .4s}.city.on{opacity:1;color:#EEE6D6;border-bottom:1.5px solid #B04A2C}</style><script>(function(){fetch('/loc.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(l){var r=(l.rec||'LA').trim().toUpperCase();document.querySelectorAll('[data-rec] .city').forEach(function(e){e.classList.toggle('on',e.textContent===r)})}).catch(function(){})})();</script>
 </body>
 </html>
