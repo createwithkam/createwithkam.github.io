@@ -132,6 +132,11 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--acc);outline-off
 @media (prefers-reduced-motion: reduce){.kam *{animation:none !important;transition:none !important}}
 
 :root{--acc:#B04A2C;--hi:#D9A441}
+.pola{display:block;background:#F3EADB;padding:10px 10px 0;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.2,.7,0,1)}
+.pola img{display:block;width:100%;object-fit:cover}.pola figcaption{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#3A352E;padding:10px 2px 12px}
+.pola:hover{transform:rotate(0) scale(1.03)!important}
+.aboutpics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px;max-width:420px}
+@media (max-width:760px){.pola.side{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .err{color:#8E3B27;font-weight:700;margin:0}
 button[disabled]{opacity:.6;cursor:wait}
