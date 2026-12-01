@@ -652,6 +652,6 @@ j.addEventListener('submit', function(e){
 });
 })();
 </script>
-<style>.city{margin-left:.55em;opacity:.38;transition:opacity .4s,color .4s}.city.on{opacity:1;color:#EEE6D6;border-bottom:1.5px solid #B04A2C}</style><script>(function(){fetch('/loc.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(l){var r=(l.rec||'LA').trim().toUpperCase();document.querySelectorAll('[data-rec] .city').forEach(function(e){e.classList.toggle('on',e.textContent===r)})}).catch(function(){})})();</script>
+<style>.city{margin-left:.55em;opacity:.38;transition:opacity .4s,color .4s}.city.on{opacity:1;color:#EEE6D6;border-bottom:1.5px solid #B04A2C}</style><script>(function(){fetch('https://raw.githubusercontent.com/createwithkam/createwithkam.github.io/main/loc.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch('/loc.json',{cache:'no-store'}).then(function(r){return r.json()})}).then(function(l){var r=(l.rec||'LA').trim().toUpperCase();document.querySelectorAll('[data-rec] .city').forEach(function(e){e.classList.toggle('on',e.textContent===r)})}).catch(function(){})})();</script>
 </body>
 </html>

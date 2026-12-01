@@ -1,0 +1,28 @@
+name: Set REC city
+on:
+  workflow_dispatch:
+    inputs:
+      city:
+        description: "Where Kam is recording from (LA, NJ, NY or ATL)"
+        required: true
+        type: choice
+        options: [LA, NJ, NY, ATL]
+permissions:
+  contents: write
+concurrency: rec-city
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update loc.json
+        env:
+          CITY: ${{ inputs.city }}
+        run: |
+          case "$CITY" in LA|NJ|NY|ATL) ;; *) echo "Unknown city"; exit 1;; esac
+          printf '{\n  "rec": "%s",\n  "home": "LA"\n}\n' "$CITY" > loc.json
+          if git diff --quiet; then echo "Already $CITY, nothing to do"; exit 0; fi
+          git config user.name "Create with Kam (REC bot)"
+          git config user.email "createwithkam@gmail.com"
+          git commit -am "REC from $CITY"
+          git push
