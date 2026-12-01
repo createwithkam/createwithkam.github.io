@@ -29,7 +29,7 @@ a{color:inherit}.mono{font-family:'Space Mono',monospace;letter-spacing:.04em;te
 .navlink{text-decoration:none;font-size:14px;font-weight:500;position:relative}.navlink::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:#B04A2C;transform:scaleX(0);transition:transform .3s}.navlink:hover::after{transform:scaleX(1)}
 
 @keyframes sprock{to{background-position:-34px 0}}.sprockets{animation:sprock .9s linear infinite}
-@keyframes sigdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}.sig{animation:sigdraw 1.8s cubic-bezier(.6,0,.2,1) .4s both}
+@keyframes sigfade{from{opacity:0}to{opacity:.9}}.sig{animation:sigfade 1.2s ease .6s both}
 .avwrap{position:relative;width:124px;height:124px;display:grid;place-items:center}
 .avwrap::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px dashed #D9A441;animation:spin 18s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -43,7 +43,7 @@ a{color:inherit}.mono{font-family:'Space Mono',monospace;letter-spacing:.04em;te
 .band .tr span::after{content:"●";font-family:'Space Mono',monospace;font-style:normal;font-size:12px}
 @keyframes sheen{0%,70%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(320%) skewX(-20deg)}}
 .reel{overflow:hidden;margin:22px -20px 0}.reel .rt{display:flex;gap:10px;width:max-content;animation:marq 40s linear infinite reverse}.reel img{height:150px;width:auto;border:6px solid #F3EADB;border-bottom-width:18px;box-shadow:0 10px 24px rgba(0,0,0,.4)}.reel img:nth-child(odd){transform:rotate(-2deg)}.reel img:nth-child(even){transform:rotate(2deg)}
-.lk.promo::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:sheen 3.6s ease-in-out infinite;pointer-events:none}
+
 @keyframes nudge{0%,100%{transform:none}50%{transform:translateX(5px)}}.lk.pri .la,.lk.promo .la{animation:nudge 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style></head>
