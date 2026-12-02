@@ -727,7 +727,7 @@ var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame
 .moji.on{opacity:1;transform:none}
 @media (max-width:760px){.moji{right:8px;bottom:0;width:132px}}
 </style><script>(function(){var c=document.querySelector('.moji');if(!c||!('IntersectionObserver' in window))return;var g=c.getContext('2d',{willReadFrequently:true}),v=document.createElement('video'),run=false,ok=true;v.crossOrigin='anonymous';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');
-function draw(){if(!run)return;if(v.readyState>=2){g.clearRect(0,0,320,320);g.drawImage(v,160,70,320,320,0,0,320,320);if(ok){try{var d=g.getImageData(0,0,320,320),p=d.data;for(var i=0;i<p.length;i+=4){var m=Math.max(p[i],p[i+1],p[i+2]);if(m<34){p[i+3]=m<16?0:Math.round((m-16)/18*255)}}g.putImageData(d,0,0)}catch(e){ok=false}}}requestAnimationFrame(draw)}
+function draw(){if(!run)return;if(v.readyState>=2){g.clearRect(0,0,320,320);g.drawImage(v,100,20,440,440,0,0,320,320);if(ok){try{var d=g.getImageData(0,0,320,320),p=d.data;for(var i=0;i<p.length;i+=4){var m=Math.max(p[i],p[i+1],p[i+2]);if(m<34){p[i+3]=m<16?0:Math.round((m-16)/18*255)}}g.putImageData(d,0,0)}catch(e){ok=false}}}requestAnimationFrame(draw)}
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v.src)v.src='https://video.wixstatic.com/video/b48198_21992aa230884c48b629ccc218c75df2/480p/mp4/file.mp4';c.classList.add('on');var pr=v.play();if(pr)pr.catch(function(){});if(!run){run=true;draw()}}else{run=false;v.pause()}})},{rootMargin:'200px 0px'}).observe(c)})();</script>
 <script>
 (function(){
