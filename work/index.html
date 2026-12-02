@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The archive · Create with Kam</title>
-<meta name="description" content="Kamryn Gaskin's full work archive: Imaginary Forces main titles and campaigns, pitch decks, and writing.">
+<meta name="description" content="Kamryn Gaskin's full work archive: Nike short-form video, Imaginary Forces main titles and campaigns, pitch decks, and writing.">
 <link rel="canonical" href="https://createwithkam.com/work/">
 <meta property="og:title" content="The archive · Create with Kam"><meta property="og:image" content="https://createwithkam.com/img/og-home.jpg">
 <meta name="theme-color" content="#110F0D"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -150,6 +150,26 @@ button[disabled]{opacity:.6;cursor:wait}
  .hint{display:none}
  .nikebody .mono .serif{font-size:26px!important}
 }
+.swipehint{display:none}
+.ring360{border:1px solid #2E2A25}
+.r3{display:flex;flex-direction:column;gap:6px;padding:20px 22px;text-decoration:none;color:#EEE6D6;border-left:1px solid #2E2A25;transition:background .3s,color .3s}
+.r3:first-child{border-left:none}
+.r3 .mono{font-size:11px;color:#B8AE9C}.r3 .serif{font-size:34px;line-height:1}
+.r3:hover{background:#B04A2C;color:#F3EADB}.r3:hover .mono{color:#F3EADB}
+.now{transition:transform .5s cubic-bezier(.2,.7,0,1)}.now:hover{transform:translateY(-4px)}
+@media (max-width:760px){
+ .swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;gap:14px!important;margin:0 -20px;padding:0 20px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .swipe::-webkit-scrollbar{display:none}
+ .swipe>a{flex:0 0 80%;scroll-snap-align:start;opacity:1!important;transform:none!important;animation:none!important}
+ .swipe>a .serif{font-size:26px!important}
+ .swipe>a>span:last-child{font-size:14px!important}
+ .swipehint{display:inline;color:#B8AE9C}
+ .ring360{grid-template-columns:1fr 1fr!important}
+ .r3:nth-child(3){border-left:none}.r3:nth-child(n+3){border-top:1px solid #2E2A25}
+ .r3 .serif{font-size:28px}
+ .now{padding:28px!important;min-height:0!important}
+ .pastline a{font-size:15px!important}
+}
 
 .crow{display:grid;grid-template-columns:56px 1fr auto 28px;gap:8px 24px;align-items:baseline;padding:20px 0;border-top:1px solid #2E2A25;text-decoration:none;color:#EEE6D6;transition:padding .4s cubic-bezier(.2,.7,0,1),color .3s}
 .crow .n{font-size:12px;color:#8A8275}.crow .t{font-size:clamp(26px,3vw,40px);line-height:1.05}.crow .c{font-size:12px;color:var(--hi);text-align:right}.crow .arrow{transition:transform .4s cubic-bezier(.2,.7,0,1)}
@@ -164,13 +184,13 @@ button[disabled]{opacity:.6;cursor:wait}
 <nav aria-label="Main" style="max-width: 1320px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; justify-content: space-between">
 <div style="display: flex; align-items: center; gap: 22px">
 <a href="/" aria-label="Kam, back to top" style="display: block; text-decoration: none"><img src="/img/kam-signature.png" alt="Kam" style="display: block; height: 46px; width: auto"></a>
-<span class="mono" style="font-size: 12px; color: #B8AE9C; display: flex; align-items: center; gap: 8px"><span class="blink" style="width: 9px; height: 9px; border-radius: 50%; background: var(--hi); display: inline-block"></span>REC · LA · 35MM</span>
+<span class="mono" style="font-size: 12px; color: #B8AE9C; display: flex; align-items: center; gap: 8px"><span class="blink" style="width: 9px; height: 9px; border-radius: 50%; background: var(--hi); display: inline-block"></span><span data-rec="full">REC ·<span class="city">LA</span><span class="city on">NJ</span><span class="city">NY</span><span class="city">ATL</span></span></span>
 </div>
 <div class="navlinks" style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-size: 15px; font-weight: 500">
 <a href="/#work" class="navlink">Work</a>
+<a href="/#screen" class="navlink">Screen</a>
 <a href="/#lens" class="navlink">Lens</a>
 <a href="/#words" class="navlink">Words</a>
-<a href="/#screen" class="navlink">Screen</a>
 <a href="/#about" class="navlink">About</a>
 <a href="/#hire" class="btn" style="background: var(--acc); color: #F3EADB; padding: 12px 20px; border-radius: 999px; font-weight: 700">Create with me</a>
 </div>
@@ -180,7 +200,43 @@ button[disabled]{opacity:.6;cursor:wait}
 <div class="wrap" style="position:relative;max-width:1320px;margin:0 auto;padding:96px 32px 72px">
 <p class="mono fu" style="margin:0 0 24px;font-size:13px;color:#B8AE9C">SC. 02 — The vault</p>
 <h1 class="serif" style="margin:0;font-size:clamp(60px,9vw,144px);line-height:.92"><span class="line d1"><span>The full</span></span><span class="line d2"><span style="font-style:italic;color:var(--hi)">archive.</span></span></h1>
-<p class="fu" style="margin:32px 0 0;max-width:620px;font-size:20px;line-height:1.55;color:#D9D0BF">Main titles, campaigns, decks and essays: everything I've written, built or rolled out, in one place.</p>
+<p class="fu" style="margin:32px 0 0;max-width:620px;font-size:20px;line-height:1.55;color:#D9D0BF">Nike, main titles, campaigns, decks and essays: everything I've written, built or rolled out, in one place.</p>
+</div></section>
+<section id="nike" style="border-bottom:1px solid #2E2A25"><div class="wrap" style="max-width:1320px;margin:0 auto;padding:88px 32px">
+<div class="rv" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;margin-bottom:32px"><h2 class="serif" style="margin:0;font-size:clamp(44px,6vw,80px);line-height:.95">Nike <span class="mono" style="font-size:14px;color:var(--hi);vertical-align:middle">2022–2024</span></h2>
+<p style="margin:0;max-width:440px;font-size:17px;line-height:1.5;color:#D9D0BF">A past chapter as Digital Content Producer: pitching, directing, writing, styling and editing short-form video.</p></div>
+
+<article class="rv" style="display: flex; flex-wrap: wrap; border: 1px solid #2E2A25; background: #1A1714">
+<div style="flex: 1 1 420px; min-width: 0; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; position: relative; overflow: hidden">
+<span class="mono" style="font-size: 12px; color: #B8AE9C">Past chapter · Nike · 2022–2024</span>
+<div>
+<p class="serif" style="margin: 0; font-size: clamp(96px, 12vw, 180px); line-height: .85; color: var(--hi)"><span class="cnt" data-to="101">101</span><span style="color: #EEE6D6; font-size: .4em">/102</span></p>
+<p class="mono" style="margin: 10px 0 0; font-size: 13px; color: #B8AE9C">Pitches &amp; videos greenlit</p>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; padding: 40px; border-left: 1px solid #2E2A25; display: flex; flex-direction: column; justify-content: space-between; gap: 24px" class="nikebody">
+<h3 class="serif" style="margin: 0; font-size: 44px; line-height: 1">Nike, frame by frame.</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #D9D0BF">As Digital Content Producer (2022–2024), I pitched, directed, wrote, styled and edited 60 short-form videos across 65 Nike projects, from Women's Week to Metcon 9 to Holiday '23. All but one of my 102 pitches and videos were greenlit, and the content was reused across Nike's global digital channels.</p>
+<div class="mono" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #2E2A25; border-bottom: 1px solid #2E2A25; font-size: 12px; color: #B8AE9C">
+<span style="padding: 14px 0"><span class="serif" style="display: block; font-size: 34px; color: #EEE6D6; text-transform: none; letter-spacing: 0">60</span>Short-form videos</span>
+<span style="padding: 14px 0 14px 14px; border-left: 1px solid #2E2A25"><span class="serif" style="display: block; font-size: 34px; color: #EEE6D6; text-transform: none; letter-spacing: 0">65</span>Nike projects</span>
+<span style="padding: 14px 0 14px 14px; border-left: 1px solid #2E2A25"><span class="serif" style="display: block; font-size: 34px; color: #EEE6D6; text-transform: none; letter-spacing: 0">30</span>Paid partnership Reels</span>
+</div>
+<a href="https://www.instagram.com/olesoulkam/" class="btn" style="align-self: flex-start; color: #EEE6D6; border: 1.5px solid #EEE6D6; padding: 13px 24px; border-radius: 999px; font-weight: 700">Watch the Nike reels <span aria-hidden="true">→</span></a>
+</div>
+<div style="flex: 1 1 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; border-top: 1px solid #2E2A25; background: #2E2A25">
+<a href="https://www.instagram.com/olesoulkam/" class="frame" style="position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #1C1916">
+<img src="/img/nike-store.jpg" alt="Kam striding past Nike shopping bags in a Nike store" class="cover" loading="lazy" style="object-position: 50% 40%">
+<span class="mono" style="position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: #EEE6D6; background: rgba(17,15,13,.7); padding: 3px 6px">Nike LA · 70s kicks</span></a>
+<a href="https://www.instagram.com/olesoulkam/" class="frame" style="position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #1C1916">
+<img src="/img/nike-feelyourall.jpg" alt="Kam and a fellow creator posing in Nike sets against purple light" class="cover" loading="lazy" style="object-position: 50% 50%">
+<span class="mono" style="position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: #EEE6D6; background: rgba(17,15,13,.7); padding: 3px 6px">#FeelYourAll</span></a>
+<a href="https://www.instagram.com/olesoulkam/" class="frame" style="position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #1C1916">
+<img src="/img/nike-hat.jpg" alt="Kam smiling under a Nike cap, pulling her hair out to the sides" class="cover" loading="lazy" style="object-position: 50% 35%">
+<span class="mono" style="position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: #EEE6D6; background: rgba(17,15,13,.7); padding: 3px 6px">Hat styling</span></a>
+</div>
+</article>
+
 </div></section>
 <section id="if"><div class="wrap" style="max-width:1320px;margin:0 auto;padding:88px 32px">
 <div class="rv" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;margin-bottom:32px"><h2 class="serif" style="margin:0;font-size:clamp(44px,6vw,80px);line-height:.95">Imaginary Forces <span class="mono" style="font-size:14px;color:var(--hi);vertical-align:middle">2021–2025</span></h2>
@@ -219,10 +275,6 @@ button[disabled]{opacity:.6;cursor:wait}
 <li><a href="https://e6274964-47b0-4cb0-80b0-4cf1990cf0a8.filesusr.com/ugd/b48198_8315b02038264f0ab3a91c5f4acd4571.pdf" target="_blank" rel="noopener" class="erow"><span class="mono" style="font-size:12px;color:#5E574C">Essay</span><span class="serif" style="font-size:32px;line-height:1.05">Power Over the Masses</span><span style="font-size:16px;line-height:1.5">A critique of Lippmann’s <em>Public Opinion</em>.</span><span class="mono" style="font-size:12px">Read →</span></a></li>
 <li><a href="https://e6274964-47b0-4cb0-80b0-4cf1990cf0a8.filesusr.com/ugd/b48198_56e12971d57f48ca943d9279773dfcb2.pdf" target="_blank" rel="noopener" class="erow"><span class="mono" style="font-size:12px;color:#5E574C">2019</span><span class="serif" style="font-size:32px;line-height:1.05">The Will to Overcome</span><span style="font-size:16px;line-height:1.5">A critical analysis of Maya Angelou’s “Still I Rise.”</span><span class="mono" style="font-size:12px">Read →</span></a></li></ol>
 </div></section>
-<section><div class="wrap" style="max-width:1320px;margin:0 auto;padding:88px 32px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center">
-<h2 class="serif rv" style="margin:0;font-size:clamp(40px,5vw,64px);line-height:1">Nike, frame by frame.</h2>
-<a href="https://www.instagram.com/olesoulkam/" class="btn" style="color:#EEE6D6;border:1.5px solid #EEE6D6;padding:15px 26px;border-radius:999px;font-weight:700">Watch the Nike reels on Instagram →</a>
-</div></section>
 <footer style="border-top: 1px solid #2E2A25">
 <div class="wrap" style="max-width: 1320px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: flex-end">
 <a href="/" class="navlink mono" style="font-size:13px">← Back to the homepage</a>
@@ -238,4 +290,4 @@ button[disabled]{opacity:.6;cursor:wait}
 </div>
 <div class="mono" style="max-width: 1320px; margin: 0 auto; padding: 16px 32px 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 11px; color: #8A8275; border-top: 1px solid #2E2A25"><span>© Create with Kam</span><span>Shot on location · Los Angeles</span><span>Fin.</span></div>
 </footer>
-</div></body></html>
+</div><script>(function(){var els=document.querySelectorAll('.cnt');if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,to=+el.dataset.to,t0=null;function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1600,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})},{threshold:.4});els.forEach(function(el){io.observe(el)})})();</script></body></html>
