@@ -189,7 +189,7 @@ button[disabled]{opacity:.6;cursor:wait}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kamryn Amada Gaskin","url":"https://createwithkam.com","jobTitle":"Creative strategist, actor, storyteller & photographer","email":"mailto:createwithkam@gmail.com","sameAs":["https://www.instagram.com/olesoulkam","https://www.tiktok.com/@olesoulkam","https://www.linkedin.com/in/kamryn-gaskin-471b5b187/","https://createwithkam.pixieset.com"]}</script>
 </head>
 <body>
-<div class="kam" style="font-family: 'Space Grotesk', system-ui, sans-serif; color: #EEE6D6; background: #110F0D; min-height: 100vh; overflow-x: hidden">
+<div class="kam" style="font-family: 'Space Grotesk', system-ui, sans-serif; color: #EEE6D6; background: #110F0D; min-height: 100vh; overflow-x: clip">
 <div class="grain" aria-hidden="true"></div>
 <div class="shutter" id="shutter" aria-hidden="true" hidden><span class="mono" id="dest"></span></div>
 
@@ -505,24 +505,29 @@ button[disabled]{opacity:.6;cursor:wait}
 <!-- SCREEN: acting reels -->
 
 <!-- ABOUT / CHAPTERS -->
-<section id="about" style="background: #EEE6D6; color: #110F0D">
-<div class="wrap" style="max-width: 1320px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; gap: 48px">
-<div class="rv" style="flex: 1 1 340px">
-<span class="mono" style="font-size: 12px; color: #5E574C">Scene selection</span>
-<h2 class="serif" style="margin: 12px 0 0; font-size: clamp(56px, 7vw, 96px); line-height: .92">The <span style="font-style: italic">journey</span>, so far</h2><div class="aboutpics"><figure class="pola" style="margin: 0; grid-column: 1 / -1; transform: rotate(-1.5deg)"><img src="img/me/hands.jpg" alt="Kam framing her face with her hands against a rust wall" loading="lazy" style="aspect-ratio: 3 / 2"><figcaption>Framing it up</figcaption></figure><figure class="pola" style="margin: 0; transform: rotate(2deg)"><img src="img/me/cartwheel2.jpg" alt="Kam mid-cartwheel on a city field" loading="lazy" style="aspect-ratio: 2 / 3"><figcaption>Still an athlete</figcaption></figure><figure class="pola" style="margin: 0; transform: rotate(-2deg)"><img src="img/me/notebook.jpg" alt="Kam sketching in a notebook at an event" loading="lazy" style="aspect-ratio: 2 / 3"><figcaption>Taking notes</figcaption></figure></div>
-</div>
-<ol style="flex: 999 1 600px; min-width: 0; margin: 0; padding: 0; list-style: none">
-<li class="rv" style="border-top: 1px solid #110F0D; padding: 24px 0; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline">
-<span class="mono" style="flex: 0 0 70px; font-size: 13px; color: #5E574C">CH.01</span><span class="serif" style="flex: 0 0 240px; font-size: 30px; line-height: 1.05">Jersey roots</span><span style="flex: 1 1 260px; font-size: 17px; line-height: 1.5">Raised to be an athlete, an artist &amp; a student, all at once.</span></li>
-<li class="rv" style="border-top: 1px solid #110F0D; padding: 24px 0; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline">
-<span class="mono" style="flex: 0 0 70px; font-size: 13px; color: #5E574C">CH.02</span><span class="serif" style="flex: 0 0 240px; font-size: 30px; line-height: 1.05">The Alabama chapter</span><span style="flex: 1 1 260px; font-size: 17px; line-height: 1.5">B.A. in Communication Studies &amp; African American Studies, University of Alabama (2020).</span></li>
-<li class="rv" style="border-top: 1px solid #110F0D; padding: 24px 0; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline">
-<span class="mono" style="flex: 0 0 70px; font-size: 13px; color: #5E574C">CH.03</span><span class="serif" style="flex: 0 0 240px; font-size: 30px; line-height: 1.05">USC Annenberg</span><span style="flex: 1 1 260px; font-size: 17px; line-height: 1.5">M.S. in Digital Social Media (2022), plus my first short film, Reworked.</span></li>
-<li class="rv" style="border-top: 1px solid #110F0D; padding: 24px 0; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline">
-<span class="mono" style="flex: 0 0 70px; font-size: 13px; color: #5E574C">CH.04</span><span class="serif" style="flex: 0 0 240px; font-size: 30px; line-height: 1.05">Corporate creative</span><span style="flex: 1 1 260px; font-size: 17px; line-height: 1.5">Imaginary Forces (2021–2025) &amp; Nike (2022–2024): title campaigns for Apple TV+, Hulu, Google &amp; NBC, plus 60 videos for Nike, with 101 of 102 submissions greenlit.</span></li>
-<li class="rv" style="border-top: 1px solid #110F0D; padding: 24px 0; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline">
-<span class="mono" style="flex: 0 0 70px; font-size: 13px; color: #5E574C">CH.05</span><span class="serif" style="flex: 0 0 240px; font-size: 30px; line-height: 1.05">LA, now</span><span style="flex: 1 1 260px; font-size: 17px; line-height: 1.5">Freelance creative producer &amp; documentary photographer. 2025 Artists as Catalyst grant recipient and Hollywood Black Film Festival Pitchathon selection.</span></li>
-</ol>
+<section id="about" class="tl" style="background: #EEE6D6; color: #110F0D">
+<div class="tl-sticky">
+<div class="tl-head"><div><span class="mono" style="font-size: 12px; color: #5E574C">Scene selection · scroll to roll film</span>
+<h2 class="serif" style="margin: 10px 0 0; font-size: clamp(48px, 6vw, 88px); line-height: .92">The <span style="font-style: italic">journey</span>, so far</h2></div>
+<ol class="tl-rail" aria-hidden="true"><span class="tl-fill"></span><li data-i="0"><span class="mono">CH.01</span></li><li data-i="1"><span class="mono">CH.02</span></li><li data-i="2"><span class="mono">CH.03</span></li><li data-i="3"><span class="mono">CH.04</span></li><li data-i="4"><span class="mono">CH.05</span></li></ol></div>
+<div class="tl-view"><div class="tl-track"><article class="tl-card" data-i="0">
+<figure class="tl-pic"><img src="img/me/cartwheel1.jpg" alt="Kam mid-cartwheel on a city field" loading="lazy"><figcaption class="mono">Still an athlete</figcaption></figure>
+<div class="tl-txt"><span class="mono tl-meta">CH.01 · New Jersey</span><h3 class="serif">Jersey roots</h3><p>Raised to be an athlete, an artist &amp; a student, all at once.</p></div>
+</article><article class="tl-card" data-i="1">
+<figure class="tl-pic"><img src="img/me/dance.jpg" alt="Kam dancing in a flowing white outfit between columns" loading="lazy"><figcaption class="mono">Found my voice</figcaption></figure>
+<div class="tl-txt"><span class="mono tl-meta">CH.02 · Tuscaloosa · 2020</span><h3 class="serif">The Alabama chapter</h3><p>B.A. in Communication Studies &amp; African American Studies, University of Alabama.</p></div>
+</article><article class="tl-card" data-i="2">
+<figure class="tl-pic"><img src="img/me/notebook.jpg" alt="Kam sketching in a notebook at an event" loading="lazy"><figcaption class="mono">Taking notes</figcaption></figure>
+<div class="tl-txt"><span class="mono tl-meta">CH.03 · Los Angeles · 2022</span><h3 class="serif">USC Annenberg</h3><p>M.S. in Digital Social Media, plus my first short film, <em>Reworked</em>.</p></div>
+</article><article class="tl-card" data-i="3">
+<figure class="tl-pic"><img src="img/me/camera.jpg" alt="Kam holding a camera at an outdoor event" loading="lazy"><figcaption class="mono">Behind the camera</figcaption></figure>
+<div class="tl-txt"><span class="mono tl-meta">CH.04 · 2021–2025</span><h3 class="serif">Corporate creative</h3><p>Imaginary Forces &amp; Nike: title campaigns for Apple TV+, Hulu, Google &amp; NBC, plus 60 videos for Nike, with 101 of 102 submissions greenlit.</p></div>
+</article><article class="tl-card" data-i="4">
+<figure class="tl-pic"><img src="img/me/hands.jpg" alt="Kam framing her face with her hands against a rust wall" loading="lazy"><figcaption class="mono">Framing it up</figcaption></figure>
+<div class="tl-txt"><span class="mono tl-meta">CH.05 · Bicoastal</span><h3 class="serif">LA, now</h3><p>Actor, founder &amp; documentary photographer. 2025 Artists as Catalyst grant recipient and Hollywood Black Film Festival Pitchathon selection.</p></div>
+</article>
+<article class="tl-card tl-end" data-i="5"><div class="tl-txt"><span class="mono tl-meta">CH.06 · Coming soon</span><h3 class="serif">The next scene is <span style="font-style: italic; color: #B04A2C">ours</span>.</h3><p>Got a story, a brand or a role that needs a chameleon?</p><a href="#hire" class="btn go" style="align-self: flex-start; background: #110F0D; color: #EEE6D6; font-weight: 700; font-size: 16px; padding: 14px 24px; border-radius: 999px">Create with me →</a></div></article>
+</div></div>
 </div>
 </section>
 
@@ -608,6 +613,49 @@ button[disabled]{opacity:.6;cursor:wait}
 <div class="mono" style="max-width: 1320px; margin: 0 auto; padding: 16px 32px 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 11px; color: #8A8275; border-top: 1px solid #2E2A25"><span>© Create with Kam</span><span data-rec="foot">Shot on location ·<span class="city">LA</span><span class="city on">NJ</span><span class="city">NY</span><span class="city">ATL</span></span><span>Fin.</span></div>
 </footer>
 </div>
+<style>
+.tl{position:relative;height:var(--tlh,520vh)}
+.tl-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,44px);padding:clamp(64px,9vh,96px) 0 clamp(24px,5vh,56px)}
+.tl-head{max-width:1320px;width:100%;margin:0 auto;padding:0 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-end}
+.tl-rail{position:relative;list-style:none;margin:0;padding:0;display:flex;gap:0;flex:1 1 360px;max-width:560px;justify-content:space-between;border-top:2px solid #CFC5B3}
+.tl-fill{position:absolute;left:0;top:-2px;height:2px;width:calc(var(--p,0)*100%);background:#B04A2C}
+.tl-rail li{position:relative;padding-top:14px;font-size:11px;color:#8A8275;transition:color .4s}
+.tl-rail li::before{content:"";position:absolute;top:-8px;left:0;width:12px;height:12px;border-radius:50%;background:#EEE6D6;border:2px solid #CFC5B3;transition:background .4s,border-color .4s,transform .4s}
+.tl-rail li.on{color:#110F0D}.tl-rail li.on::before{background:#B04A2C;border-color:#B04A2C;transform:scale(1.15)}
+.tl-view{overflow:visible}
+.tl-track{display:flex;gap:clamp(24px,4vw,64px);padding:0 max(32px,calc((100vw - 1320px)/2 + 32px));width:max-content;will-change:transform;transform:translate3d(calc(var(--x,0)*-1px),0,0)}
+.tl-card{flex:none;width:min(820px,78vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.tl-pic{margin:0;background:#FBF6EC;padding:12px 12px 0;box-shadow:0 18px 40px rgba(17,15,13,.18);transform:rotate(var(--r,-2deg)) translateY(40px) scale(.94);opacity:0;transition:opacity .8s cubic-bezier(.2,.7,0,1),transform .9s cubic-bezier(.2,.7,0,1)}
+.tl-card:nth-child(even) .tl-pic{--r:2deg}
+.tl-pic img{display:block;width:100%;height:min(46vh,440px);object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter 1.2s .3s}
+.tl-pic figcaption{font-size:11px;color:#5E574C;padding:10px 2px 12px}
+.tl-txt{display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateX(40px);transition:opacity .8s .15s,transform .9s .15s cubic-bezier(.2,.7,0,1)}
+.tl-meta{font-size:12px;color:#B04A2C}
+.tl-txt h3{margin:0;font-size:clamp(40px,4.4vw,64px);line-height:.95;font-weight:400}
+.tl-txt p{margin:0;font-size:18px;line-height:1.55;max-width:380px}
+.tl-card.in .tl-pic{opacity:1;transform:rotate(var(--r,-2deg))}
+.tl-card.in .tl-pic img{filter:none}
+.tl-card.in .tl-txt{opacity:1;transform:none}
+.tl-end{width:min(560px,78vw);grid-template-columns:1fr}
+.tl-end h3{font-size:clamp(44px,5vw,72px)!important}
+@media (max-width:760px){
+ .tl-sticky{padding-top:140px;justify-content:flex-start;gap:24px}
+ .tl-head{padding:0 20px}.tl-rail{flex-basis:100%}
+ .tl-track{padding:0 20px;gap:28px}
+ .tl-card{width:84vw;grid-template-columns:1fr;gap:18px;align-items:start}
+ .tl-pic img{height:34vh}
+ .tl-txt h3{font-size:36px}.tl-txt p{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+ .tl{height:auto}.tl-sticky{position:static;height:auto;overflow:visible}
+ .tl-track{transform:none!important;flex-direction:column;width:auto}.tl-card{width:auto}
+ .tl-pic,.tl-txt{opacity:1;transform:none;transition:none}.tl-pic img{filter:none}
+}
+</style><script>(function(){var s=document.querySelector('.tl');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var tr=s.querySelector('.tl-track'),cards=[].slice.call(s.querySelectorAll('.tl-card')),dots=[].slice.call(s.querySelectorAll('.tl-rail li')),max=0;
+function size(){max=Math.max(0,tr.scrollWidth-innerWidth);s.style.setProperty('--tlh',(innerHeight+max*1.1)+'px');tick()}
+function tick(){var r=s.getBoundingClientRect(),run=s.offsetHeight-innerHeight,p=run>0?Math.min(1,Math.max(0,-r.top/run)):0,x=p*max;s.style.setProperty('--x',x.toFixed(1));s.style.setProperty('--p',p.toFixed(4));
+var mid=innerWidth*.62,cur=0;cards.forEach(function(c,i){var b=c.getBoundingClientRect();if(b.left<mid&&r.top<innerHeight*.5)c.classList.add('in');if(b.left<innerWidth*.5)cur=i});dots.forEach(function(d,i){d.classList.toggle('on',i<=cur&&r.top<innerHeight*.5)})}
+var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick()})},{passive:true});addEventListener('resize',size);addEventListener('load',size);size()})();</script>
 <script>
 (function(){
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
