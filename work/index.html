@@ -151,6 +151,7 @@ button[disabled]{opacity:.6;cursor:wait}
  .nikebody .mono .serif{font-size:26px!important}
 }
 .swipehint{display:none}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;background:#EEE6D6;border-radius:50%;text-decoration:none;transition:transform .3s,background .3s,box-shadow .3s}.pbtn:hover{transform:translateY(-3px);background:#fff;box-shadow:0 0 0 2px #D9A441}
 .ring360{border:1px solid #2E2A25}
 .r3{display:flex;flex-direction:column;gap:6px;padding:20px 22px;text-decoration:none;color:#EEE6D6;border-left:1px solid #2E2A25;transition:background .3s,color .3s}
 .r3:first-child{border-left:none}
@@ -285,9 +286,21 @@ button[disabled]{opacity:.6;cursor:wait}
 <a href="mailto:createwithkam@gmail.com" class="navlink go">Email</a>
 </div>
 </div>
-<div class="rv" style="max-width: 1320px; margin: 0 auto; padding: 0 32px 24px">
+<div class="rv wrapline" style="max-width: 1320px; margin: 0 auto; padding: 0 32px 24px">
 <p class="serif" style="margin: 0; font-size: clamp(96px, 18vw, 280px); line-height: .8; font-style: italic; letter-spacing: -.02em">That's a wrap<span style="color: var(--hi)">.</span></p>
 </div>
-<div class="mono" style="max-width: 1320px; margin: 0 auto; padding: 16px 32px 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 11px; color: #8A8275; border-top: 1px solid #2E2A25"><span>© Create with Kam</span><span>Shot on location · Los Angeles</span><span>Fin.</span></div>
+<div class="mojiwrap" aria-hidden="true"><canvas class="moji" width="640" height="480"></canvas></div>
+<div class="mono" style="max-width: 1320px; margin: 0 auto; padding: 16px 32px 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 11px; color: #8A8275; border-top: 1px solid #2E2A25"><span>© Create with Kam</span><span data-rec="foot">Shot on location ·<span class="city">LA</span><span class="city on">NJ</span><span class="city">NY</span><span class="city">ATL</span></span><span>Fin.</span></div>
 </footer>
-</div><script>(function(){var els=document.querySelectorAll('.cnt');if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,to=+el.dataset.to,t0=null;function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1600,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})},{threshold:.4});els.forEach(function(el){io.observe(el)})})();</script></body></html>
+</div><script>(function(){var els=document.querySelectorAll('.cnt');if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,to=+el.dataset.to,t0=null;function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1600,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})},{threshold:.4});els.forEach(function(el){io.observe(el)})})();</script><script data-goatcounter="https://createwithkam.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){function ev(name,title){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:title||name,event:true})}catch(e){}}
+function label(a){var h=a.getAttribute('href')||'',t=(a.textContent||a.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ').slice(0,60);
+if(/cal\.com/.test(h))return 'lead-book-call';if(/^mailto:luli@/.test(h))return 'lead-email-theatrical-agent';if(/^mailto:garrett@/.test(h))return 'lead-email-commercial-agent';if(/^mailto:/.test(h))return 'lead-email-kam';
+if(/#hire$/.test(h)||/create with me|hire me/i.test(t))return 'lead-create-with-me';if(/Resume\.pdf/i.test(h))return 'download-resume';
+if(/pixieset\.com\/ref/.test(h))return 'pixieset-referral';if(/pixieset/.test(h))return 'out-photo-galleries';if(/imdb\.com/.test(h))return 'out-imdb';if(/castingnetworks/.test(h))return 'out-casting-networks';if(/actorsaccess/.test(h))return 'out-actors-access';
+if(/markedonset/.test(h))return 'out-marked';if(/flowabode/.test(h))return 'out-flow-abode';if(/instagram|tiktok|linkedin|vimeo/.test(h))return 'out-social-'+h.replace(/^https?:\/\/(www\.)?/,'').split(/[./]/)[0];
+if(/^https?:/.test(h)&&h.indexOf(location.host)<0)return 'out-'+h.replace(/^https?:\/\/(www\.)?/,'').split('/')[0];return null}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var n=label(a);if(n)ev(n,(a.textContent||a.getAttribute('aria-label')||n).trim().slice(0,60))},true);
+document.addEventListener('submit',function(e){var f=e.target;ev(f.id==='join'?'lead-newsletter-signup':'lead-contact-form',location.pathname)},true);
+var seen={};document.addEventListener('play',function(e){var v=e.target;if(v.tagName!=='VIDEO'||v.closest('.moji'))return;var s=(v.currentSrc||v.src||'').split('/').pop().replace(/\.mp4.*/,'');if(s&&!seen[s]){seen[s]=1;ev('play-'+s,'Played '+s)}},true);
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);ev('view-'+x.target.id,'Scrolled to '+x.target.id)}})},{threshold:.35});['work','screen','lens','about','hire','nike','words'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}})();</script></body></html>
