@@ -452,7 +452,7 @@ button[disabled]{opacity:.6;cursor:wait}
 <div style="display: flex; gap: 24px; align-items: flex-end"><p style="margin: 0; max-width: 330px; font-size: 18px; line-height: 1.5; color: #3A352E">The glance, the gathering, the grit &amp; the grace. Documentary-style work celebrating BIPOC stories.</p><figure class="pola side" style="margin: 0; width: 150px; flex: none; transform: rotate(3deg)"><img src="img/me/camera.jpg" alt="Kam smiling with her camera at an event booth" loading="lazy" style="aspect-ratio: 4 / 5"><figcaption>Shutterbug, on duty</figcaption></figure></div>
 </div>
 </div>
-<div class="loopwrap" style="overflow: hidden; padding: 24px 0 8px; background: #110F0D">
+<div class="loopwrap" style="padding: 24px 0 8px; background: #110F0D">
 <div class="loop">
 <div class="loopset"><div class="sprockets" aria-hidden="true" style="margin: 10px 0"></div><div class="looprow">
 <a href="https://createwithkam.pixieset.com/redbulldanceworldfinals2025/" class="frame" style="width: 300px; color: #EEE6D6; display: flex; flex-direction: column; gap: 10px; padding-bottom: 6px">
@@ -711,14 +711,40 @@ var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame
 @keyframes hslide{0%{opacity:0;transform:scale(1.08)}6%{opacity:.55}20%{opacity:.55}26%{opacity:0;transform:scale(1)}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.heroslides img{animation:none}.heroslides img:first-child{opacity:.5}}
 </style><style>
-.loop{display:flex;width:max-content;animation:lensloop 60s linear infinite}
+.loop{display:flex;width:max-content}
 .loopset{display:flex;flex-direction:column;flex:none}
 .looprow{display:flex;gap:14px;padding-right:14px}
-.loopwrap:hover .loop,.loopwrap:focus-within .loop,.loopwrap.hold .loop{animation-play-state:paused}
-@keyframes lensloop{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-@media (max-width:760px){.loop{animation-duration:45s}.looprow .frame{width:240px!important}}
-@media (prefers-reduced-motion:reduce){.loop{animation:none}.loopwrap{overflow-x:auto}.loopset[aria-hidden]{display:none}}
-</style><script>(function(){var w=document.querySelector('.loopwrap');if(!w)return;var t;w.addEventListener('touchstart',function(){w.classList.add('hold');clearTimeout(t)},{passive:true});w.addEventListener('touchend',function(){t=setTimeout(function(){w.classList.remove('hold')},2500)},{passive:true})})();</script><style>
+.loopwrap{position:relative;overflow-x:auto!important;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;overscroll-behavior-x:contain}
+.loopwrap::-webkit-scrollbar{display:none}
+.loopwrap.drag{cursor:grabbing;user-select:none}.loopwrap.drag a{pointer-events:none}
+.lenswrap{position:relative}
+.lensbtn{position:absolute;top:50%;margin-top:-14px;z-index:5;width:52px;height:52px;border-radius:50%;border:1.5px solid #EEE6D6;background:rgba(17,15,13,.78);color:#EEE6D6;font-size:22px;line-height:1;cursor:pointer;opacity:0;transform:scale(.9);transition:opacity .3s,transform .3s,background .3s}
+.lensbtn:hover{background:#B04A2C;border-color:#B04A2C}
+.lensbtn.prev{left:24px}.lensbtn.next{right:24px}
+.lenswrap:hover .lensbtn,.lensbtn:focus-visible{opacity:1;transform:none}
+@media (max-width:760px),(hover:none){.lensbtn{display:none}.looprow .frame{width:240px!important}}
+@media (prefers-reduced-motion:reduce){.loopset[aria-hidden]{display:none}}
+</style><script>(function(){var w=document.querySelector('.loopwrap');if(!w)return;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,set=w.querySelector('.loopset'),half=0,pos=0,last=0,hover=false,hold=false,t,speed=innerWidth<760?34:24;
+function measure(){half=set.getBoundingClientRect().width}measure();addEventListener('resize',measure);addEventListener('load',measure);
+function wrap(){if(!half)return;if(w.scrollLeft>=half)w.scrollLeft-=half;else if(w.scrollLeft<=0)w.scrollLeft+=half}
+w.addEventListener('scroll',function(){if(!reduce)wrap();pos=w.scrollLeft},{passive:true});
+function tick(ts){var dt=last?Math.min(64,ts-last):16;last=ts;if(!reduce&&!hover&&!hold&&!document.hidden){pos+=speed*dt/1000;if(half&&pos>=half)pos-=half;w.scrollLeft=pos}requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+w.addEventListener('mouseenter',function(){hover=true});w.addEventListener('mouseleave',function(){hover=false;pos=w.scrollLeft});
+function pauseFor(ms){hold=true;clearTimeout(t);t=setTimeout(function(){hold=false;pos=w.scrollLeft},ms)}
+w.addEventListener('touchstart',function(){hold=true;clearTimeout(t)},{passive:true});w.addEventListener('touchend',function(){pauseFor(2500)},{passive:true});
+w.addEventListener('wheel',function(){pauseFor(1500)},{passive:true});
+var down=false,sx=0,sl=0,moved=0;
+w.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=0;sx=e.clientX;sl=w.scrollLeft});
+addEventListener('pointermove',function(e){if(!down)return;var d=e.clientX-sx;if(Math.abs(d)>4){moved=1;w.classList.add('drag')}w.scrollLeft=sl-d});
+addEventListener('pointerup',function(){if(!down)return;down=false;setTimeout(function(){w.classList.remove('drag')},0);pos=w.scrollLeft});
+w.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=0}},true);
+w.addEventListener('dragstart',function(e){e.preventDefault()});
+var lw=document.createElement('div');lw.className='lenswrap';w.parentNode.insertBefore(lw,w);lw.appendChild(w);var nav=document.createElement('div');nav.innerHTML='<button class="lensbtn prev" type="button" aria-label="Previous galleries">←</button><button class="lensbtn next" type="button" aria-label="Next galleries">→</button>';while(nav.firstChild)lw.appendChild(nav.firstChild);nav=lw;
+function step(dir){var f=w.querySelector('.looprow .frame'),s=f?f.getBoundingClientRect().width+14:300;w.scrollBy({left:dir*s*2,behavior:'smooth'});pauseFor(1200)}
+nav.querySelector('.prev').addEventListener('click',function(){step(-1)});nav.querySelector('.next').addEventListener('click',function(){step(1)});
+if(!reduce)w.scrollLeft=pos=1})();</script><style>
 footer{position:relative}.mojiwrap{position:absolute;left:0;right:0;bottom:52px;max-width:1320px;margin:0 auto;height:0;z-index:61;pointer-events:none}
 .moji{position:absolute;right:0;bottom:-10px;width:clamp(220px,30vw,440px);height:auto;aspect-ratio:4/3;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 78%,transparent 100%);pointer-events:none;opacity:0;transform:translateY(30px) rotate(-8deg);transition:opacity .8s,transform 1.1s cubic-bezier(.2,.7,0,1)}
 .moji.on{opacity:1;transform:none}
