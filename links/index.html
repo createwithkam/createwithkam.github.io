@@ -75,6 +75,6 @@ if(/pixieset\.com\/ref/.test(h))return 'pixieset-referral';if(/pixieset/.test(h)
 if(/markedonset/.test(h))return 'out-marked';if(/flowabode/.test(h))return 'out-flow-abode';if(/instagram|tiktok|linkedin|vimeo/.test(h))return 'out-social-'+h.replace(/^https?:\/\/(www\.)?/,'').split(/[./]/)[0];
 if(/^https?:/.test(h)&&h.indexOf(location.host)<0)return 'out-'+h.replace(/^https?:\/\/(www\.)?/,'').split('/')[0];return null}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var n=label(a);if(n)ev(n,(a.textContent||a.getAttribute('aria-label')||n).trim().slice(0,60))},true);
-document.addEventListener('submit',function(e){var f=e.target;ev(f.id==='join'?'lead-newsletter-signup':'lead-contact-form',location.pathname)},true);
+document.addEventListener('submit',function(e){var f=e.target;ev('lead-contact-form',location.pathname)},true);
 var seen={};document.addEventListener('play',function(e){var v=e.target;if(v.tagName!=='VIDEO'||v.closest('.moji'))return;var s=(v.currentSrc||v.src||'').split('/').pop().replace(/\.mp4.*/,'');if(s&&!seen[s]){seen[s]=1;ev('play-'+s,'Played '+s)}},true);
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);ev('view-'+x.target.id,'Scrolled to '+x.target.id)}})},{threshold:.35});['work','screen','lens','about','hire','nike','words'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}})();</script></body></html>

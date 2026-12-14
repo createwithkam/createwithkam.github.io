@@ -629,13 +629,10 @@ button[disabled]{opacity:.6;cursor:wait}
 <!-- FOOTER: credits -->
 <footer style="border-top: 1px solid #2E2A25">
 <div class="wrap" style="max-width: 1320px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: flex-end">
-<form id="join" style="display: flex; flex-direction: column; gap: 10px; min-width: min(300px, 100%)">
-<label for="news" class="mono" style="font-size: 12px; color: #B8AE9C">Notes from the in-between · newsletter</label>
-<div style="display: flex; gap: 8px">
-<input id="news" name="email" type="email" required placeholder="you@email.com" style="flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 12px 16px; border: 1.5px solid #EEE6D6; border-radius: 999px; background: transparent; color: #EEE6D6">
-<button type="submit" class="btn" style="font: inherit; font-weight: 700; font-size: 16px; padding: 12px 22px; border-radius: 999px; border: none; background: var(--acc); color: #F3EADB; cursor: pointer" id="joinbtn">Join</button>
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: min(300px, 100%)">
+<span class="mono" style="font-size: 12px; color: #B8AE9C">Rather email? Write me directly</span>
+<a href="mailto:createwithkam@gmail.com?subject=Project%20inquiry" class="navlink go serif" style="font-size: clamp(28px, 3.4vw, 40px); line-height: 1; color: #EEE6D6">createwithkam@gmail.com <span style="color: var(--hi)">→</span></a>
 </div>
-</form>
 <div style="display: flex; gap: 24px; font-weight: 500; font-size: 16px">
 <a href="https://www.instagram.com/olesoulkam" class="navlink go">Instagram</a>
 <a href="https://www.tiktok.com/@olesoulkam" class="navlink go">TikTok</a>
@@ -767,13 +764,6 @@ f.addEventListener('submit', function(e){
     b.textContent = "Sent! That's a wrap on take one"; f.reset();
   }).catch(function(){ document.getElementById('formerr').hidden = false; b.disabled = false; });
 });
-var j = document.getElementById('join');
-j.addEventListener('submit', function(e){
-  e.preventDefault(); var b = document.getElementById('joinbtn'); b.disabled = true;
-  post({_subject:'Newsletter signup', _template:'table', email:j.email.value, list:'Notes from the in-between'})
-  .then(function(){ b.textContent = "You're in ✓"; j.email.value=''; })
-  .catch(function(){ b.disabled = false; b.textContent = 'Try again'; });
-});
 })();
 </script>
 <style>.city{margin-left:.55em;opacity:.38;transition:opacity .4s,color .4s}.city.on{opacity:1;color:#EEE6D6;border-bottom:1.5px solid #B04A2C}</style><script>(function(){fetch('https://raw.githubusercontent.com/createwithkam/createwithkam.github.io/main/loc.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch('/loc.json',{cache:'no-store'}).then(function(r){return r.json()})}).then(function(l){var r=(l.rec||'LA').trim().toUpperCase();document.querySelectorAll('[data-rec] .city').forEach(function(e){e.classList.toggle('on',e.textContent===r)})}).catch(function(){})})();</script>
@@ -786,7 +776,7 @@ if(/pixieset\.com\/ref/.test(h))return 'pixieset-referral';if(/pixieset/.test(h)
 if(/markedonset/.test(h))return 'out-marked';if(/flowabode/.test(h))return 'out-flow-abode';if(/instagram|tiktok|linkedin|vimeo/.test(h))return 'out-social-'+h.replace(/^https?:\/\/(www\.)?/,'').split(/[./]/)[0];
 if(/^https?:/.test(h)&&h.indexOf(location.host)<0)return 'out-'+h.replace(/^https?:\/\/(www\.)?/,'').split('/')[0];return null}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var n=label(a);if(n)ev(n,(a.textContent||a.getAttribute('aria-label')||n).trim().slice(0,60))},true);
-document.addEventListener('submit',function(e){var f=e.target;ev(f.id==='join'?'lead-newsletter-signup':'lead-contact-form',location.pathname)},true);
+document.addEventListener('submit',function(e){var f=e.target;ev('lead-contact-form',location.pathname)},true);
 var seen={};document.addEventListener('play',function(e){var v=e.target;if(v.tagName!=='VIDEO'||v.closest('.moji'))return;var s=(v.currentSrc||v.src||'').split('/').pop().replace(/\.mp4.*/,'');if(s&&!seen[s]){seen[s]=1;ev('play-'+s,'Played '+s)}},true);
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);ev('view-'+x.target.id,'Scrolled to '+x.target.id)}})},{threshold:.35});['work','screen','lens','about','hire','nike','words'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}})();</script></body>
 </html>
