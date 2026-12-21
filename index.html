@@ -201,7 +201,7 @@ button[disabled]{opacity:.6;cursor:wait}
 <span class="mono" style="font-size: 12px; color: #B8AE9C; display: flex; align-items: center; gap: 8px"><span class="blink" style="width: 9px; height: 9px; border-radius: 50%; background: var(--hi); display: inline-block"></span><span data-rec="full">REC ·<span class="city">LA</span><span class="city on">NJ</span><span class="city">NY</span><span class="city">ATL</span></span></span>
 </div>
 <div class="navlinks" style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-size: 15px; font-weight: 500">
-<a href="#work" class="navlink go">Work</a>
+<a href="#if-work" class="navlink go">Work</a>
 <a href="#screen" class="navlink go">Screen</a>
 <a href="#lens" class="navlink go">Lens</a>
 <a href="/work/#words" class="navlink">Words</a>
@@ -317,7 +317,7 @@ button[disabled]{opacity:.6;cursor:wait}
 <span><span class="serif ttl" style="display: block; font-size: clamp(64px, 7vw, 96px); line-height: .9">Flow Abode</span><span style="display: block; margin-top: 16px; font-size: 18px; line-height: 1.55; color: #2A2116; max-width: 520px">Building a wellness brand from zero: positioning, supplier partnerships &amp; a storefront with a point of view.</span></span>
 <span class="mono" style="font-size: 13px; font-weight: 700">Visit the shop →</span></a>
 </div>
-<div class="rv" style="margin-top: 96px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end">
+<div id="if-work" class="rv" style="margin-top: 96px; scroll-margin-top: 150px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end">
 <h3 class="serif" style="margin: 0; font-size: clamp(40px, 5vw, 64px); line-height: 1">At Imaginary Forces <span class="mono" style="font-size: 14px; color: var(--hi); vertical-align: middle">2021–2025</span></h3>
 <p style="margin: 0; max-width: 460px; font-size: 17px; line-height: 1.5; color: #D9D0BF">As Digital Brand Coordinator, I wrote the copy and ran the digital rollout for the studio's work.</p>
 </div>
@@ -779,7 +779,7 @@ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting
 (function(){
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 var EP = 'https://docs.google.com/forms/d/e/1FAIpQLSelgvJS8TYtPwgL25tsdrf8Msb0M2L4Xurfg0FEd3O6ERCyug/formResponse', FIELD = 'entry.914817109';
-var labels = {'#top':'Top','#work':'Work','#screen':'Screen','#lens':'Lens','#words':'Words','#about':'About','#hire':'Create with me'};
+var labels = {'#top':'Top','#work':'Work','#if-work':'Work','#screen':'Screen','#lens':'Lens','#words':'Words','#about':'About','#hire':'Create with me'};
 var sh = document.getElementById('shutter'), dest = document.getElementById('dest');
 document.querySelectorAll('a.go').forEach(function(a){
   a.addEventListener('click', function(e){
