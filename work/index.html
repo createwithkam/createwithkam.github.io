@@ -64,6 +64,7 @@ section[id]{scroll-margin-top:80px}
 /* menu transition: film shutter */
 .shutter{position:fixed;inset:0;z-index:80;pointer-events:none;background:var(--acc);display:flex;align-items:center;justify-content:center;animation:shut .95s cubic-bezier(.7,0,.2,1) both}
 .shutter span{color:#110F0D;font-size:14px}
+.shutter[hidden]{display:none!important}
 @keyframes shut{0%{clip-path:inset(0 0 100% 0)}42%,58%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(100% 0 0 0)}}
 /* clapperboard */
 .clapper{position:relative;height:66px;border-bottom:2px solid #110F0D}
